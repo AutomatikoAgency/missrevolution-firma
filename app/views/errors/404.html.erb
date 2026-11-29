@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <title>Pagina non trovata | Miss Revolution</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <style>
+      @font-face { font-family: "Manrope"; font-weight: 200 800; font-display: swap; src: url("/brand/fonts/Manrope-latin-wght.woff2") format("woff2"); }
+      body { margin: 0; background: #f6f6f6; color: #242424; font: 16px/24px "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+      .pagina { min-height: 100vh; padding: 24px 16px; box-sizing: border-box; }
+      .scheda { max-width: 448px; margin: 0 auto; padding: 24px; box-sizing: border-box; background: #fff; border: 1px solid #e6e6e6; border-radius: 12px; }
+      img { display: block; width: 160px; height: 56px; object-fit: contain; object-position: left center; }
+      h1 { margin: 24px 0 8px; font-size: 24px; line-height: 32px; font-weight: 750; letter-spacing: -0.02em; }
+      p { margin: 0; }
+      @media (min-width: 768px) { .pagina { padding-top: 12vh; } .scheda { padding: 32px; } h1 { font-size: 30px; line-height: 40px; letter-spacing: -0.03em; } }
+    </style>
+  </head>
+  <body>
+    <div class="pagina">
+      <main class="scheda">
+        <img src="/brand/logo.png" alt="Miss Revolution" width="160" height="56">
+        <h1>Pagina non trovata</h1>
+        <p>Il link che hai aperto non è valido oppure è stato copiato solo in parte. Riapri il link dall'email che ti abbiamo inviato.</p>
+      </main>
+      <footer style="margin:16px auto;text-align:center;font-size:12px;color:#6b6b6b">
+        Fornito da <a href="https://www.docuseal.com/start">DocuSeal</a> - software di documenti open source
+        <%= render 'missrevolution/source' %>
+      </footer>
+    </div>
+  </body>
+</html>

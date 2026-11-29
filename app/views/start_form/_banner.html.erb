@@ -1,1 +1,5 @@
-<%= render 'start_form/docuseal_logo' %>
+<% if Missrevolution.signer_controller?(controller_name) %>
+  <%= render 'missrevolution/logo' %>
+<% else %>
+  <%= render 'start_form/docuseal_logo' %>
+<% end %>

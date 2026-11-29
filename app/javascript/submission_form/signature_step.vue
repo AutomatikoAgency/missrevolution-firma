@@ -66,7 +66,7 @@
           </button>
         </span>
         <span
-          v-if="format !== 'typed' && format !== 'drawn' && format !== 'upload' && format !== 'drawn_or_typed'"
+          v-if="!branded && format !== 'typed' && format !== 'drawn' && format !== 'upload' && format !== 'drawn_or_typed'"
           class="md:tooltip"
           :class="{ 'hidden sm:inline': modelValue || computedPreviousValue || computedPrefillData }"
           :data-tip="t('take_photo')"
@@ -149,6 +149,12 @@
       <MarkdownContent :string="field.description" />
     </div>
     <AppearsOn :field="field" />
+    <p
+      v-if="branded && !modelValue && !computedPreviousValue && !computedPrefillData && !isTextSignature && format !== 'upload'"
+      class="mr-firma-aiuto"
+    >
+      {{ t('mr_firma_aiuto') }}
+    </p>
     <input
       :value="modelValue || computedPreviousValue"
       type="hidden"
@@ -480,8 +486,16 @@ export default {
     submitterSlug () {
       return this.submitter.slug
     },
+    branded () {
+      return document.documentElement.dataset.theme === 'missrevolution'
+    },
     format () {
-      return this.field.preferences?.format
+      const format = this.field.preferences?.format
+      if (!this.branded) return format
+      if (format === 'typed' || format === 'typed_or_upload') return 'typed'
+      if (format === 'drawn' || format === 'drawn_or_upload') return 'drawn'
+
+      return 'drawn_or_typed'
     },
     withSigningReason () {
       return this.requireSigningReason || this.field.preferences?.reasons?.length
@@ -606,7 +620,7 @@ export default {
 
       if (canvas) {
         const width = canvas.parentNode.clientWidth
-        const height = width / 3
+        const height = width / (this.branded && width < 480 ? 1.9 : 3)
 
         if (canvas.width !== width * scale || canvas.height !== height * scale) {
           canvas.width = width * scale

@@ -1,0 +1,62 @@
+name: Immagine Miss Revolution
+
+on:
+  push:
+    tags:
+      - "*-mr.*"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Versioni
+        id: v
+        run: |
+          upstream="${GITHUB_REF_NAME%%-mr.*}"
+          echo "upstream=$upstream" >> "$GITHUB_OUTPUT"
+          echo "immagine=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+          echo "$upstream" > .version
+          echo "$GITHUB_REF_NAME" > config/missrevolution_source_ref
+
+      - name: Perimetro delle modifiche
+        run: script/verifica-perimetro.sh "${{ steps.v.outputs.upstream }}"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build e push
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          platforms: linux/amd64
+          provenance: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          tags: ${{ steps.v.outputs.immagine }}:${{ github.ref_name }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ github.ref_name }}
+            org.opencontainers.image.licenses=AGPL-3.0-only
+            org.opencontainers.image.description=DocuSeal ${{ steps.v.outputs.upstream }} modificato per Miss Revolution
+
+      - name: Digest
+        run: |
+          echo "### Immagine" >> "$GITHUB_STEP_SUMMARY"
+          echo '`${{ steps.v.outputs.immagine }}:${{ github.ref_name }}@${{ steps.build.outputs.digest }}`' >> "$GITHUB_STEP_SUMMARY"

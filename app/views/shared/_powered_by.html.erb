@@ -1,4 +1,4 @@
-<div class="text-center px-2">
+<div class="text-center px-2 mr-piede--docuseal">
   <% if local_assigns[:with_counter] %>
     <% count = CompletedSubmitter.distinct.count(:submission_id) %>
     <% if count > 1 %>
@@ -10,4 +10,5 @@
     <%= t('powered_by') %>
   <% end %>
   <a href="<%= Docuseal::PRODUCT_URL %><%= local_assigns[:link_path] %>" class="underline"><%= Docuseal.product_name %></a> - <%= t('open_source_documents_software') %>
+  <%= render 'missrevolution/source' %>
 </div>

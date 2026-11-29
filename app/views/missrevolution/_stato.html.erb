@@ -1,0 +1,8 @@
+<%# locals: icona:, titolo:, testo:, ok: false %>
+<div class="mr-stato <%= 'mr-stato--ok' if local_assigns[:ok] %>">
+  <span class="mr-stato__icona" aria-hidden="true"><%= svg_icon(icona, class: '') %></span>
+  <div dir="auto">
+    <p class="mr-stato__titolo"><%= titolo %></p>
+    <p class="mr-stato__testo"><%= testo %></p>
+  </div>
+</div>

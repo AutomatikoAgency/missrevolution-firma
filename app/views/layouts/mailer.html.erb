@@ -1,12 +1,55 @@
 <!DOCTYPE html>
-<html>
+<% mr_firmatario = controller.is_a?(SubmitterMailer) && %w[invitation_email invitation_view_email documents_copy_email otp_verification_email].include?(controller.action_name) %>
+<html lang="<%= I18n.locale %>">
   <head>
     <title></title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <style></style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <% if mr_firmatario %>
+    <meta name="color-scheme" content="light only">
+    <meta name="supported-color-schemes" content="light only">
+    <style>
+      .mr-corpo p { margin: 0 0 16px 0; }
+      .mr-corpo p:last-child { margin-bottom: 0; }
+      .mr-corpo a { color: #242424; }
+      .mr-piede-mail a { color: #6b6b6b; }
+    </style>
+    <% end %>
   </head>
-  <body dir="<%= TextUtils.rtl?(yield) ? 'rtl' : 'auto' %>">
-    <%= yield %>
-    <%= render partial: 'shared/mailer_attribution' %>
+  <% if mr_firmatario %>
+  <% mr_font = "Manrope,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" %>
+  <body dir="<%= TextUtils.rtl?(yield) ? 'rtl' : 'auto' %>" style="margin:0;padding:0;background:#f6f6f6;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f6f6f6;">
+      <tr>
+        <td align="center" style="padding:24px 12px;">
+          <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;background:#ffffff;border:1px solid #e6e6e6;border-radius:12px;">
+            <tr>
+              <td style="padding:28px 32px 0 32px;">
+                <img src="<%= root_url %>brand/logo-email.png" width="150" height="52" alt="Miss Revolution" style="display:block;border:0;outline:none;font:700 20px/28px <%= mr_font %>;color:#242424;">
+              </td>
+            </tr>
+            <tr>
+              <td class="mr-corpo" style="padding:20px 32px 28px 32px;font:400 16px/24px <%= mr_font %>;color:#242424;">
+                <%= yield %>
+              </td>
+            </tr>
+          </table>
+          <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;">
+            <tr>
+              <td align="center" class="mr-piede-mail" style="padding:16px 32px 0 32px;font:400 12px/18px <%= mr_font %>;color:#6b6b6b;">
+                <%= render 'shared/email_attribution' %>
+                <%= render 'missrevolution/source' %>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
   </body>
+  <% else %>
+    <body dir="<%= TextUtils.rtl?(yield) ? 'rtl' : 'auto' %>">
+      <%= yield %>
+      <%= render 'shared/mailer_attribution' %>
+    </body>
+  <% end %>
 </html>

@@ -1,0 +1,17 @@
+<%# locals: content:, submitter:, etichetta:, sig: nil %>
+<% con_etichetta = /\[([^\]\n]+)\]\(\s*(\{+(?:submitter\.link|documents\.links?)\}+)\s*\)/i %>
+<% sola = /\{+(?:submitter\.link|documents\.links?)\}+/i %>
+<% m = content.match(con_etichetta) || content.match(sola) %>
+<% urls = ReplaceEmailVariables.call(m[2] || m[0], submitter:, sig: local_assigns[:sig]).split if m %>
+<% if urls&.one? && urls.first.match?(%r{\Ahttps?://}i) %>
+  <% url = urls.first %>
+  <% if m.pre_match.strip.present? %>
+    <%= render 'submitter_mailer/custom_content', content: m.pre_match, submitter:, sig: local_assigns[:sig] %>
+  <% end %>
+  <%= render 'missrevolution/mail/cta', url:, etichetta: m[1].presence || etichetta %>
+  <% if m.post_match.strip.present? %>
+    <%= render 'submitter_mailer/custom_content', content: m.post_match, submitter:, sig: local_assigns[:sig] %>
+  <% end %>
+<% else %>
+  <%= render 'submitter_mailer/custom_content', content:, submitter:, sig: local_assigns[:sig] %>
+<% end %>

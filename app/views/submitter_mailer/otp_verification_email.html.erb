@@ -1,3 +1,9 @@
-<p><%= t('your_verification_code_to_access_the_name', name: @submitter.submission.name || @submitter.submission.template&.name) %></p>
-<p><b><%= @otp_code %></b></p>
-<p><%= t('please_reply_to_this_email_if_you_didnt_request_this') %></p>
+<% mr_font = "Manrope,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" %>
+<p><%= t('your_verification_code_to_access_the_name', locale: :it, name: @submitter.submission.name || @submitter.submission.template&.name) %></p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px 0;">
+  <tr>
+    <td align="center" bgcolor="#fff5df" style="background:#fff5df;border-radius:8px;padding:18px 12px;font:700 32px/40px <%= mr_font %>;letter-spacing:8px;color:#242424;"><%= @otp_code %></td>
+  </tr>
+</table>
+<p><%= t('missrevolution.mail.codice_uso', locale: :it) %></p>
+<p style="font-size:14px;line-height:22px;color:#6b6b6b;"><%= t('please_reply_to_this_email_if_you_didnt_request_this', locale: :it) %></p>

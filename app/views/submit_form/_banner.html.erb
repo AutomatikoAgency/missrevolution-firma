@@ -1,3 +1,5 @@
-<div class="flex mt-4">
-  <%= render 'submit_form/docuseal_logo' %>
-</div>
+<% if Missrevolution.signer_controller?(controller_name) %>
+  <div class="mr-doc-top"><%= render 'missrevolution/logo' %></div>
+<% else %>
+  <div class="flex mt-4"><%= render 'submit_form/docuseal_logo' %></div>
+<% end %>

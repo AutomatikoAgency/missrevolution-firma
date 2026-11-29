@@ -105,6 +105,8 @@ class ApplicationController < ActionController::Base
   end
 
   def with_browser_locale(&)
+    return I18n.with_locale(Missrevolution::SIGNER_LOCALE, &) if Missrevolution.signer_controller?(controller_name)
+
     return yield if I18n.locale != :'en-US' && I18n.locale != :en
 
     locale   = params[:lang].presence

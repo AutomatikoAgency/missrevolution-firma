@@ -10,6 +10,9 @@ module.exports = {
     './app/views/shared/_button_title.html.erb',
     './app/views/shared/_attribution.html.erb',
     './app/views/scripts/_autosize_field.html.erb',
-    './app/views/send_submission_email/**/*.erb'
+    './app/views/send_submission_email/**/*.erb',
+    './app/views/missrevolution/**/*.erb',
+    './app/views/shared/_powered_by.html.erb',
+    './app/views/submissions_preview/completed.html.erb'
   ]
 }

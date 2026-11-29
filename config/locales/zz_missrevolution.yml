@@ -1,0 +1,66 @@
+# Testi del firmatario e delle mail.
+it: &mr
+  # --- 2. chiavi di DocuSeal riscritte -------------------------------------------------
+  invalid_code: "Il codice non è corretto. Controllalo e riprova."
+  too_many_attempts: "Troppi tentativi. Aspetta un minuto e riprova."
+  rate_limit_exceeded: "Hai appena chiesto un codice. Aspetta qualche secondo prima di chiederne un altro."
+  code_has_been_resent: "Ti abbiamo inviato un nuovo codice."
+  email_verification: "Il tuo codice di verifica Miss Revolution"
+  your_verification_code_to_access_the_name: "Ecco il codice per aprire il tuo documento:"
+  please_reply_to_this_email_if_you_didnt_request_this: "Se non hai chiesto tu questo codice, ignora questa email: senza il codice nessuno può aprire il documento."
+  notify_the_sender_with_the_reason_you_declined: "Vuoi dirci perché non firmi? Lo comunicheremo a Miss Revolution."
+  provide_a_reason: "Scrivi qui il motivo"
+  verification_required_refresh_the_page_and_pass_2fa: "La verifica è scaduta. Ricarica la pagina e inserisci un nuovo codice."
+  form_has_been_completed_already: "Hai già firmato questo documento."
+  form_has_been_archived: "Questo documento non è più disponibile."
+  form_has_been_expired: "Questo link è scaduto."
+  form_has_been_declined: "Hai già rifiutato questo documento."
+  awaiting_completion_by_the_other_party: "In attesa della firma dell'altra persona."
+  completed_successfully: "Fatto"
+  please_enter_your_email_address_associated_with_the_completed_submission: "Scrivi l'indirizzo email con cui hai firmato il documento."
+
+  # --- 1. chiavi nostre ------------------------------------------------------------------
+  missrevolution:
+    nome: "Miss Revolution"
+    titolo_pagina: "Firma del documento | Miss Revolution"
+    descrizione_pagina: "Miss Revolution ti ha inviato un documento da leggere e firmare online."
+    piede:
+      modificata: "Versione modificata per Miss Revolution"
+      sorgente: "Codice sorgente (AGPL-3.0)"
+    codice:
+      titolo_richiesta: "Firma il tuo documento"
+      testo_richiesta_html: "Per la tua sicurezza, prima di aprire il documento ti inviamo un codice di verifica a <b>%{email}</b>."
+      invia: "Inviami il codice"
+      invio: "Invio in corso"
+      nota_richiesta: "Il codice arriva per email in pochi secondi."
+      titolo_inserimento: "Inserisci il codice"
+      testo_inserimento_html: "Abbiamo inviato un codice di 6 cifre a <b>%{email}</b>. Scrivilo qui sotto."
+      etichetta: "Codice di verifica"
+      durata: "Il codice vale 10 minuti."
+      apri: "Apri il documento"
+      verifica: "Verifica in corso"
+      rinvia: "Non l'hai ricevuto? Invia un nuovo codice"
+      spam: "Controlla anche la cartella dello spam."
+      senza_email: "Non possiamo inviarti il codice perché manca il tuo indirizzo email. Contatta Miss Revolution."
+    stato:
+      firmato_il: "Firmato il %{data}"
+      completato_il: "Completato il %{data}"
+      scarica: "Scarica la tua copia"
+      scaricamento: "Scaricamento in corso"
+      copia_email: "Ricevi una copia via email"
+      copia_invio: "Invio in corso"
+      scaduto_html: "Questo link è scaduto il <b>%{data}</b>. Per riceverne uno nuovo contatta Miss Revolution."
+      annullato_html: "Questo documento non è più disponibile. Per informazioni contatta <b>%{nome}</b>."
+      rifiutato_html: "Hai rifiutato questo documento il <b>%{data}</b>. Se hai cambiato idea contatta Miss Revolution."
+      email: "Email"
+      email_segnaposto: "La tua email"
+      email_inviata_titolo: "Email inviata"
+      email_inviata_testo: "Controlla la tua casella: troverai il link per scaricare la copia."
+    mail:
+      apri: "Apri il documento"
+      scarica: "Scarica la tua copia"
+      pulsante_non_funziona: "Se il pulsante non funziona, copia questo indirizzo nel browser:"
+      codice_uso: "Scrivilo nella pagina da cui lo hai chiesto. Il codice vale 10 minuti."
+
+it-IT:
+  <<: *mr

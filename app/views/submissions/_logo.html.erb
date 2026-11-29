@@ -1,1 +1,5 @@
-<%= render 'shared/logo', width: 40, height: 40 %>
+<% if controller_name == 'submissions_preview' %>
+  <img class="mr-logo mr-logo--piccolo" src="/brand/logo.png" alt="<%= t('missrevolution.nome') %>" width="104" height="36">
+<% else %>
+  <%= render 'shared/logo', width: 40, height: 40 %>
+<% end %>

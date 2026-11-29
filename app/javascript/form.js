@@ -3,6 +3,7 @@ import './native'
 import { createApp, reactive } from 'vue'
 
 import Form from './submission_form/form'
+import mrI18n from './missrevolution/i18n_it'
 import DownloadButton from './elements/download_button'
 import ToggleSubmit from './elements/toggle_submit'
 import FetchForm from './elements/fetch_form'
@@ -25,6 +26,9 @@ safeRegisterElement('native-action', NativeAction)
 safeRegisterElement('submission-form', class extends HTMLElement {
   connectedCallback () {
     this.appElem = document.createElement('div')
+
+    const branded = document.documentElement.dataset.theme === 'missrevolution'
+    const completedMessage = JSON.parse(this.dataset.completedMessage || '{}')
 
     this.app = createApp(Form, {
       submitter: JSON.parse(this.dataset.submitter),
@@ -57,8 +61,10 @@ safeRegisterElement('submission-form', class extends HTMLElement {
       rememberSignature: this.dataset.rememberSignature === 'true',
       values: reactive(JSON.parse(this.dataset.values)),
       completedButton: JSON.parse(this.dataset.completedButton || '{}'),
-      withQrButton: true,
-      completedMessage: JSON.parse(this.dataset.completedMessage || '{}'),
+      withQrButton: !branded,
+      withSendCopyButton: !branded,
+      i18n: branded ? mrI18n : {},
+      completedMessage: branded ? { body: mrI18n.mr_completato_testo, ...completedMessage } : completedMessage,
       completedRedirectUrl: this.dataset.completedRedirectUrl,
       attachments: reactive(JSON.parse(this.dataset.attachments)),
       fields: JSON.parse(this.dataset.fields),

@@ -1,0 +1,768 @@
+html[data-theme="missrevolution"] {
+  & {
+    /* mr-paper.scss :root */
+    --mr-surface: #fff;
+    --mr-canvas: #f6f6f6;
+    --mr-ink: #242424;
+    --mr-muted: #6b6b6b;
+    --mr-line: #e6e6e6;
+    --mr-brand: #ffb627;
+    --mr-brand-soft: #fff5df;
+    --mr-success: #236447;
+    --mr-danger: #b93636;
+    /* mr-theme.ts primary 600/700/100 */
+    --mr-brand-hover: #e0900f;
+    --mr-brand-active: #b06d0c;
+    --mr-brand-100: #fdecc4;
+    /* auth-shared.scss: pulsante primario disattivo */
+    --mr-brand-off: #ffe4a6;
+    --mr-brand-off-ink: #806b3e;
+    /* mr-paper.scss: bordo dei campi, tag, pulsante danger */
+    --mr-field-line: #d3d3d3;
+    --mr-success-soft: #eaf4ee;
+    --mr-danger-soft: #fbecec;
+    --mr-danger-line: #e8bdbd;
+    --mr-warn-ink: #805c14;
+    --mr-font:
+      "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+      sans-serif;
+    --mr-r-tag: 6px;
+    --mr-r: 8px;
+    --mr-r-card: 12px;
+    --mr-r-sheet: 16px;
+    --mr-shadow-overlay: 0 8px 24px #00000014, 0 2px 6px #00000008;
+    --mr-shadow-foglio: 0 4px 16px #0000000a;
+  }
+
+  .mr-pagina {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px 0;
+  }
+  .mr-scheda {
+    width: 100%;
+    max-width: 448px;
+    margin: 0 auto;
+    background: var(--mr-surface);
+    border: 1px solid var(--mr-line);
+    border-radius: var(--mr-r-card);
+    padding: 24px;
+  }
+  .mr-logo {
+    display: block;
+    width: 160px;
+    height: 56px;
+    object-fit: contain;
+    object-position: left center;
+  }
+  .mr-titolo {
+    margin: 24px 0 8px;
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+  .mr-testo {
+    color: var(--mr-ink);
+  }
+  .mr-nota {
+    color: var(--mr-muted);
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .mr-azioni {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mr-campo {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .mr-campo > label {
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 600;
+  }
+  .mr-piede {
+    margin-top: auto;
+    padding: 24px 8px 20px;
+    text-align: center;
+    color: var(--mr-muted);
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .mr-piede a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .mr-piede p + p {
+    margin-top: 2px;
+  }
+  @media (min-width: 768px) {
+    .mr-pagina {
+      padding-top: 12vh;
+    }
+    .mr-scheda {
+      padding: 32px;
+    }
+    .mr-titolo {
+      font-size: 30px;
+      line-height: 40px;
+      letter-spacing: -0.03em;
+    }
+  }
+
+  /* ---------- Pulsanti ---------- */
+  .mr-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 20px;
+    border: 1px solid transparent;
+    border-radius: var(--mr-r);
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    text-transform: none;
+  }
+  .mr-btn--primario {
+    background: var(--mr-brand);
+    color: var(--mr-ink);
+  }
+  .mr-btn--primario:hover {
+    background: var(--mr-brand-hover);
+  }
+  .mr-btn--primario:active {
+    background: var(--mr-brand-active);
+  }
+  .mr-btn--primario:disabled,
+  .mr-btn--primario[aria-disabled="true"] {
+    background: var(--mr-brand-off);
+    color: var(--mr-brand-off-ink);
+    cursor: default;
+  }
+  .mr-btn--secondario {
+    background: var(--mr-surface);
+    border-color: var(--mr-line);
+    color: var(--mr-ink);
+  }
+  .mr-btn--secondario:hover {
+    background: var(--mr-canvas);
+  }
+  .mr-btn--testo {
+    width: auto;
+    min-height: 44px;
+    padding: 10px 12px;
+    background: transparent;
+    color: var(--mr-muted);
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .mr-btn--testo:hover {
+    background: var(--mr-canvas);
+    color: var(--mr-ink);
+  }
+  .mr-btn--link {
+    width: auto;
+    min-height: 44px;
+    padding: 10px 4px;
+    background: transparent;
+    color: var(--mr-ink);
+    font-size: 14px;
+    line-height: 22px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .mr-btn svg {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+  }
+  @media (min-width: 768px) {
+    .mr-btn {
+      min-height: 48px;
+    }
+    .mr-btn--testo,
+    .mr-btn--link {
+      min-height: 40px;
+    }
+  }
+  @keyframes mr-gira {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  .mr-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: mr-gira 0.8s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mr-spinner {
+      animation-duration: 2.4s;
+    }
+    * {
+      transition: none !important;
+    }
+  }
+
+  /* ---------- Campi ---------- */
+  .mr-input {
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px;
+    border: 1px solid var(--mr-field-line);
+    border-radius: var(--mr-r);
+    background: var(--mr-surface);
+    color: var(--mr-ink);
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 500;
+    box-shadow: none;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .mr-input::placeholder {
+    color: #9a9a9a;
+    font-weight: 400;
+  }
+  .mr-input:focus {
+    outline: none;
+    border-color: var(--mr-ink);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--mr-ink) 12%, transparent);
+  }
+  .mr-input[aria-invalid="true"] {
+    border-color: var(--mr-danger);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--mr-danger) 14%, transparent);
+  }
+  .mr-input--codice {
+    text-align: center;
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 700;
+    letter-spacing: 0.32em;
+    padding-left: calc(14px + 0.32em);
+    font-variant-numeric: tabular-nums;
+    min-height: 64px;
+  }
+  .mr-input--codice::placeholder {
+    letter-spacing: 0.32em;
+    color: #c9c9c9;
+  }
+  .mr-errore-campo {
+    color: var(--mr-danger);
+    font-size: 14px;
+    line-height: 22px;
+  }
+
+  /* ---------- Messaggi ---------- */
+  .mr-msg {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: var(--mr-r);
+    border: 1px solid transparent;
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 500;
+  }
+  .mr-msg svg {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 auto;
+    margin-top: 1px;
+  }
+  .mr-msg--errore {
+    background: var(--mr-danger-soft);
+    border-color: var(--mr-danger-line);
+    color: var(--mr-danger);
+  }
+  .mr-msg--ok {
+    background: var(--mr-success-soft);
+    color: var(--mr-success);
+  }
+  .mr-msg--info {
+    background: var(--mr-brand-soft);
+    color: var(--mr-ink);
+  }
+  .mr-msg--info svg {
+    color: var(--mr-warn-ink);
+  }
+
+  /* ---------- Riquadro di stato (firmato, scaduto, annullato, rifiutato) ---------- */
+  .mr-stato {
+    margin-top: 24px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px;
+    border-radius: var(--mr-r-card);
+    background: var(--mr-canvas);
+  }
+  .mr-stato__icona {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    background: var(--mr-surface);
+    border: 1px solid var(--mr-line);
+    color: var(--mr-ink);
+  }
+  .mr-stato__icona svg {
+    width: 22px;
+    height: 22px;
+  }
+  .mr-stato--ok .mr-stato__icona {
+    background: var(--mr-success-soft);
+    border-color: transparent;
+    color: var(--mr-success);
+  }
+  .mr-stato__titolo {
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 700;
+  }
+  .mr-stato__testo {
+    margin-top: 2px;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--mr-muted);
+  }
+
+  .mr-doc-top {
+    display: flex;
+    align-items: center;
+    height: 56px;
+    padding: 0 16px;
+    background: var(--mr-surface);
+  }
+  .mr-doc-top .mr-logo {
+    width: 104px;
+    height: 36px;
+  }
+  /* ---------- Classi usate dalle viste del fork (bozze/viste.md) ---------- */
+  .mr-rinvio {
+    margin-top: 8px;
+    text-align: center;
+  }
+  .mr-nota--sotto {
+    margin-top: 12px;
+  }
+  .mr-btn__riga {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mr-logo--piccolo {
+    width: 104px;
+    height: 36px;
+  }
+  .mr-piede--docuseal {
+    color: var(--mr-muted);
+    font-size: 12px;
+    line-height: 18px;
+  }
+  .mr-piede--docuseal a {
+    color: inherit;
+  }
+  .mr-sorgente {
+    margin-top: 2px;
+  }
+
+}
+
+html[data-theme="missrevolution"] {
+  background: var(--mr-canvas);
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+[data-theme="missrevolution"] {
+  body {
+    background: var(--mr-canvas);
+    color: var(--mr-ink);
+    font-family: var(--mr-font);
+    font-size: 16px;
+    line-height: 24px;
+  }
+  button,
+  input,
+  textarea,
+  select {
+    font-family: var(--mr-font);
+  }
+  :where(button, a, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--mr-ink);
+    outline-offset: 3px;
+  }
+
+  /* ---------- Pulsanti DaisyUI ---------- */
+  .btn {
+    min-height: 52px;
+    height: auto;
+    padding: 12px 20px;
+    border-radius: var(--mr-r);
+    border-width: 1px;
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    box-shadow: none;
+  }
+  .btn-sm {
+    min-height: 40px;
+    height: 40px;
+    padding: 8px 14px;
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .btn-xs {
+    min-height: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+  /* Primario: .base-button = btn btn-neutral text-white */
+  .base-button,
+  .btn-neutral,
+  .btn-neutral.text-white {
+    background: var(--mr-brand);
+    border-color: var(--mr-brand);
+    color: var(--mr-ink) !important;
+  }
+  .base-button:hover,
+  .btn-neutral:hover {
+    background: var(--mr-brand-hover);
+    border-color: var(--mr-brand-hover);
+  }
+  .base-button:active,
+  .btn-neutral:active {
+    background: var(--mr-brand-active);
+    border-color: var(--mr-brand-active);
+  }
+  .base-button[disabled],
+  .btn-neutral[disabled],
+  .btn-neutral.btn-disabled {
+    background: var(--mr-brand-off);
+    border-color: transparent;
+    color: var(--mr-brand-off-ink) !important;
+    opacity: 1;
+  }
+  /* Secondario: .white-button = btn btn-outline bg-white border-2 */
+  .white-button,
+  .btn-outline {
+    background: var(--mr-surface);
+    border: 1px solid var(--mr-line);
+    color: var(--mr-ink);
+  }
+  .white-button:hover,
+  .btn-outline:hover {
+    background: var(--mr-canvas);
+    border-color: var(--mr-line);
+    color: var(--mr-ink);
+  }
+  .btn-ghost {
+    color: var(--mr-muted);
+  }
+  .btn-ghost:hover {
+    background: var(--mr-canvas);
+    color: var(--mr-ink);
+  }
+  .link {
+    color: var(--mr-ink);
+    text-underline-offset: 3px;
+  }
+  .tooltip {
+    --tooltip-color: var(--mr-ink);
+    --tooltip-text-color: #fff;
+  }
+
+  /* ---------- Campi ---------- */
+  .base-input,
+  .base-textarea,
+  .input,
+  .select,
+  .textarea {
+    min-height: 52px;
+    height: auto;
+    padding: 12px 14px;
+    border: 1px solid var(--mr-field-line);
+    border-radius: var(--mr-r);
+    background-color: var(--mr-surface);
+    color: var(--mr-ink);
+    font-size: 18px !important;
+    line-height: 26px !important;
+    font-weight: 500;
+    box-shadow: none;
+    text-align: left;
+  }
+  .base-input::placeholder,
+  .base-textarea::placeholder {
+    color: #9a9a9a;
+    font-weight: 400;
+  }
+  .base-input:focus,
+  .base-textarea:focus,
+  .input:focus,
+  .select:focus,
+  .textarea:focus {
+    outline: none;
+    border-color: var(--mr-ink);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--mr-ink) 12%, transparent);
+  }
+
+  /* ---------- Pagina del documento (submit_form/show.html.erb) ---------- */
+  #scrollbox > .mx-auto {
+    padding-inline: 8px;
+  }
+  #signing_form_header {
+    min-height: 52px;
+    margin-inline: -8px;
+    padding: 4px 8px 4px 16px;
+    background: var(--mr-surface);
+    border-top: 1px solid var(--mr-line);
+    border-bottom: 1px solid var(--mr-line);
+  }
+  #signing_form_header h1 {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 700;
+  }
+  /* «Rifiuta» come pulsante di testo, con la parola anche sul telefono */
+  #signing_form_header modal-button > .btn,
+  scroll-buttons modal-button > .btn {
+    min-height: 44px;
+    height: 44px;
+    background: transparent;
+    border-color: transparent;
+    color: var(--mr-muted);
+  }
+  #signing_form_header modal-button > .btn > span.hidden {
+    display: inline;
+  }
+  #signing_form_header modal-button > .btn > span.inline {
+    display: none;
+  }
+  page-container {
+    margin: 12px 0;
+    border: 1px solid var(--mr-line);
+    box-shadow: var(--mr-shadow-foglio);
+    background: #fff;
+  }
+
+  /* Riquadri da compilare sul foglio (submission_form/area.vue) */
+  .field-area.cursor-pointer {
+    background-color: rgb(255 182 39 / 0.22) !important;
+    border: 1.5px solid var(--mr-brand-active) !important;
+  }
+  .field-area.cursor-pointer.bg-opacity-40:not(.field-area-active) {
+    background-color: transparent !important;
+    border: 1px dashed var(--mr-brand-active) !important;
+  }
+  .field-area.field-area-active {
+    background-color: rgb(253 236 196 / 0.9) !important;
+    outline: 2px solid var(--mr-ink) !important;
+    outline-offset: 1px;
+  }
+  .field-area:focus-visible {
+    outline: 2px solid var(--mr-ink) !important;
+    outline-offset: 2px;
+  }
+  .field-area-active-label {
+    padding: 2px 8px;
+    border-radius: var(--mr-r-tag);
+    background: var(--mr-ink);
+    color: #fff;
+    font: 600 12px/18px var(--mr-font);
+  }
+
+  /* ---------- Pannello del passo (submission_form/form.vue) ---------- */
+  #form_container {
+    left: 0;
+    right: 0;
+    padding: 16px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: var(--mr-surface) !important;
+    border: 1px solid var(--mr-line);
+    border-bottom: 0;
+    border-radius: var(--mr-r-sheet) var(--mr-r-sheet) 0 0;
+    box-shadow: 0 -8px 24px #00000014;
+  }
+  #expand_form_button {
+    width: calc(100% - 32px) !important;
+    margin: 0 16px calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #minimize_form_button {
+    color: var(--mr-muted);
+  }
+  .field-name-label {
+    padding: 0;
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 700;
+    color: var(--mr-ink);
+  }
+  .field-description-text,
+  .mr-firma-aiuto {
+    padding: 0;
+    color: var(--mr-muted);
+    font-size: 14px;
+    line-height: 22px;
+  }
+  #submit_form_button {
+    margin-top: 0;
+  }
+  /* Elementi superflui per un firmatario non tecnico */
+  .toggle-multiline-text-button,
+  .set-current-date-button,
+  .upload-image-button,
+  .completed-form-send-copy-button {
+    display: none !important;
+  }
+  .type-text-button {
+    display: none;
+  }
+  /* Area della firma: il canvas resta dimensionato dal JavaScript */
+  .draw-canvas {
+    background:
+      linear-gradient(var(--mr-field-line), var(--mr-field-line)) 24px 72% /
+        calc(100% - 48px) 1px no-repeat,
+      #fff;
+    border: 1.5px dashed var(--mr-field-line);
+    border-radius: var(--mr-r-card);
+  }
+  #signature_text_input {
+    margin-top: 12px;
+  }
+  /* Puntini di avanzamento */
+  .steps-progress button {
+    width: 10px;
+    height: 10px;
+    margin: 4px 4px 0;
+    border-color: var(--mr-field-line);
+  }
+  .steps-progress button.steps-progress-current {
+    background: var(--mr-brand) !important;
+    border-color: var(--mr-brand-active);
+  }
+  .steps-progress button.bg-base-content {
+    border-color: var(--mr-ink);
+  }
+
+  /* Firma completata (submission_form/completed.vue) */
+  .completed-form {
+    text-align: center;
+  }
+  .completed-form > div:first-child {
+    flex-direction: column;
+    gap: 10px;
+    font-size: 22px;
+    line-height: 30px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+  .completed-form > div:first-child > svg {
+    box-sizing: content-box;
+    width: 26px;
+    height: 26px;
+    padding: 11px;
+    border-radius: 50%;
+    background: var(--mr-success-soft);
+    color: var(--mr-success);
+  }
+  .completed-form-message-body {
+    color: var(--mr-muted);
+    font-size: 15px;
+    line-height: 23px;
+  }
+  .completed-form > .text-center {
+    margin-top: 12px;
+    color: var(--mr-muted);
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  /* Finestra «Rifiuta» (shared/_html_modal.html.erb) */
+  .modal-box {
+    border-radius: var(--mr-r-sheet);
+    background: var(--mr-surface);
+    box-shadow: 0 24px 64px #00000026;
+  }
+  .modal::backdrop,
+  .modal-backdrop {
+    background: #00000038;
+  }
+
+  /* Attribuzione di DocuSeal: resta, in piccolo (shared/_powered_by.html.erb) */
+  .mr-piede--docuseal {
+    padding-bottom: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .btn {
+      min-height: 48px;
+    }
+    .btn-sm {
+      min-height: 40px;
+    }
+    #scrollbox > .mx-auto {
+      padding-inline: 0;
+    }
+    #signing_form_header {
+      margin-inline: -8px;
+      padding: 8px;
+      background: transparent;
+      border: 0;
+    }
+    #signing_form_header h1 {
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+    #form_container {
+      padding: 24px 32px 20px;
+      border: 1px solid var(--mr-line);
+      border-radius: var(--mr-r-card);
+      box-shadow: var(--mr-shadow-overlay);
+    }
+    #expand_form_button {
+      width: 96% !important;
+      margin: 0 2% 12px !important;
+    }
+    /* La firma scritta con la tastiera resta solo dove c'è una tastiera vera */
+    .type-text-button {
+      display: inline-flex;
+    }
+  }
+}
+
+[data-theme="missrevolution"] {
+  .mr-btn__riga.hidden { display: none; }
+  .mr-azioni > form { width: 100%; }
+  .mr-azioni button { width: 100%; }
+  #signing_form_header modal-button .btn { min-height: 44px; }
+  .completed-form .mr-piede--docuseal { margin-top: 12px; }
+}

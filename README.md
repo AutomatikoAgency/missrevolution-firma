@@ -1,3 +1,7 @@
+> **Versione modificata.** Questo repository è un fork di [DocuSeal](https://github.com/docusealco/docuseal)
+> con l'interfaccia del firmatario personalizzata per Miss Revolution. Non è affiliato a DocuSeal LLC né
+> approvato da essa; «DocuSeal» è un nome di DocuSeal LLC. Modifiche e licenza: [MODIFICHE.md](MODIFICHE.md).
+
 <h1 align="center" style="border-bottom: none">
   <div>
     <a href="https://www.docuseal.com">

@@ -106,6 +106,10 @@
         target="_blank"
         class="underline"
       >DocuSeal</a> - {{ t('open_source_documents_software') }}
+      <p v-if="sourceUrl" class="mr-piede--docuseal mr-sorgente">
+        Versione modificata per Miss Revolution ·
+        <a :href="sourceUrl" class="underline" rel="noopener">Codice sorgente (AGPL-3.0)</a>
+      </p>
     </div>
   </div>
 </template>
@@ -200,6 +204,9 @@ export default {
     }
   },
   computed: {
+    sourceUrl () {
+      return document.querySelector('meta[name="mr-source-url"]')?.content
+    },
     isNativeApp () {
       return !!this.nativePlatform && !!window.webkit?.messageHandlers?.download
     },

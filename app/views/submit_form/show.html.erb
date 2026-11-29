@@ -28,10 +28,7 @@
             <% if @form_configs[:with_decline] && !@submitter.viewer? %>
               <modal-button data-target="<%= decline_modal_id = SecureRandom.uuid %>" class="hidden group-has-[.complete-button]:flex">
                 <button type="button" class="btn btn-sm md:!px-5 px-2" aria-label="<%= t(:decline) %>">
-                  <span class="hidden md:inline"><%= t(:decline) %></span>
-                  <span class="inline md:hidden">
-                    <%= svg_icon('x', class: 'w-5 h-5') %>
-                  </span>
+                  <%= t(:decline) %>
                 </button>
               </modal-button>
             <% end %>

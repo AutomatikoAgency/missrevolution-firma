@@ -2,6 +2,7 @@
 
 class SendSubmissionEmailController < ApplicationController
   layout 'form'
+  around_action :with_browser_locale
 
   skip_before_action :authenticate_user!
   skip_before_action :verify_authenticity_token

@@ -622,9 +622,13 @@ export default {
         const width = canvas.parentNode.clientWidth
         const height = width / (this.branded && width < 480 ? 1.9 : 3)
 
-        if (canvas.width !== width * scale || canvas.height !== height * scale) {
-          canvas.width = width * scale
-          canvas.height = height * scale
+        // Le dimensioni del canvas sono intere anche quando scala e altezza sono frazionarie.
+        const pixelWidth = Math.floor(width * scale)
+        const pixelHeight = Math.floor(height * scale)
+
+        if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+          canvas.width = pixelWidth
+          canvas.height = pixelHeight
 
           canvas.getContext('2d').scale(scale, scale)
         }

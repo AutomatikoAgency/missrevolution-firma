@@ -192,6 +192,7 @@
       :title="t('minimize')"
       :aria-label="t('minimize')"
       @click.prevent="minimizeForm"
+      @touchend="minimizeSignerPanel"
     >
       <IconArrowsDiagonalMinimize2
         :width="20"
@@ -1853,6 +1854,13 @@ export default {
         this.isSubmitting = false
         this.isSubmittingComplete = false
       })
+    },
+    minimizeSignerPanel (event) {
+      if (document.documentElement.dataset.theme !== 'missrevolution') return
+
+      // Dopo un tratto il browser può omettere il click sintetico del tocco.
+      event.preventDefault()
+      this.minimizeForm()
     },
     minimizeForm () {
       this.isFormVisible = false

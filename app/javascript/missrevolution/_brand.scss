@@ -807,6 +807,7 @@ html[data-theme="missrevolution"] {
     min-width: 44px;
   }
   #minimize_form_button {
+    touch-action: manipulation;
     z-index: 2;
     display: inline-flex;
     align-items: center;

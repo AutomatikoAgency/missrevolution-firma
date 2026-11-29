@@ -760,9 +760,45 @@ html[data-theme="missrevolution"] {
 }
 
 [data-theme="missrevolution"] {
-  .mr-btn__riga.hidden { display: none; }
-  .mr-azioni > form { width: 100%; }
-  .mr-azioni button { width: 100%; }
-  #signing_form_header modal-button .btn { min-height: 44px; }
-  .completed-form .mr-piede--docuseal { margin-top: 12px; }
+  .mr-btn__riga.hidden {
+    display: none;
+  }
+  .mr-azioni > form,
+  .mr-azioni button {
+    width: 100%;
+  }
+  .completed-form .mr-piede--docuseal {
+    margin-top: 12px;
+  }
+  #signing_form_header download-button.btn,
+  scroll-buttons download-button.btn {
+    background: var(--mr-surface);
+    color: var(--mr-ink) !important;
+    border-color: var(--mr-line);
+    min-height: 44px;
+  }
+  #signing_form_header download-button.btn:hover,
+  scroll-buttons download-button.btn:hover {
+    background: var(--mr-canvas);
+    border-color: var(--mr-field-line);
+  }
+  .mr-doc-top {
+    margin-inline: -8px;
+  }
+  @media (min-width: 768px) {
+    .mr-doc-top {
+      background: transparent;
+      height: 80px;
+      margin-inline: 0;
+      padding: 12px 0;
+    }
+    .mr-doc-top .mr-logo {
+      width: 160px;
+      height: 56px;
+    }
+    #form_container {
+      max-width: 646px;
+      margin-inline: auto;
+    }
+  }
 }

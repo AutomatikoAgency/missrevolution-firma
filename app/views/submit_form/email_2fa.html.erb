@@ -21,10 +21,10 @@
         <div dir="auto" class="mr-campo">
           <label for="one_time_code"><%= t('missrevolution.codice.etichetta') %></label>
           <%= f.text_field :one_time_code, id: 'one_time_code', required: true, autofocus: true,
-                inputmode: 'numeric', autocomplete: 'one-time-code', pattern: '[0-9 ]*',
-                class: 'mr-input mr-input--codice', placeholder: '000000',
-                'aria-invalid': (errore ? 'true' : nil),
-                'aria-describedby': ['mr_codice_durata', ('mr_codice_msg' if flash[:alert])].compact.join(' ') %>
+                                           inputmode: 'numeric', autocomplete: 'one-time-code', pattern: '[0-9 ]*',
+                                           class: 'mr-input mr-input--codice', placeholder: '000000',
+                                           'aria-invalid': (errore ? 'true' : nil),
+                                           'aria-describedby': ['mr_codice_durata', ('mr_codice_msg' if flash[:alert])].compact.join(' ') %>
           <p id="mr_codice_durata" class="mr-nota"><%= t('missrevolution.codice.durata') %></p>
         </div>
         <toggle-submit dir="auto" class="mr-azioni">

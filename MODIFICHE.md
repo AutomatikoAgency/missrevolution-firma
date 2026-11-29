@@ -1,6 +1,6 @@
 # DocuSeal per Miss Revolution
 
-Modifiche del 30 novembre 2026, a cura di AutomatikoAgency, a partire da DocuSeal 3.4.0.
+Modifiche del 29 novembre 2026, a cura di AutomatikoAgency, a partire da DocuSeal 3.4.0.
 
 - Pagine e mail del firmatario con il marchio Miss Revolution, lingua italiana e collegamento al sorgente.
 - Pannello del firmatario con firma a mano e opzione di firma scritta su computer.

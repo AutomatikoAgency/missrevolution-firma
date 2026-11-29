@@ -3,8 +3,12 @@
   <% last_submitter = @submission.submitters.completed.order(:completed_at).last %>
   <% if last_submitter %>
     <%= render 'missrevolution/stato', ok: true, icona: 'circle_check',
-          titolo: @submission.name || @submission.template&.name,
-          testo: t(last_submitter.with_signature_fields? ? 'missrevolution.stato.firmato_il' : 'missrevolution.stato.completato_il', data: l(last_submitter.completed_at.in_time_zone(@submission.account.timezone).to_date, format: :long)) %>
+                                       titolo: @submission.name || @submission.template&.name,
+                                       testo: t(last_submitter.with_signature_fields? ? 'missrevolution.stato.firmato_il' : 'missrevolution.stato.completato_il', data: l(last_submitter.completed_at.in_time_zone(@submission.account.timezone).to_date, format: :long)) %>
+  <% else %>
+    <div class="mr-stato">
+      <h1 class="mr-stato__titolo" dir="auto"><%= @submission.name || @submission.template&.name %></h1>
+    </div>
   <% end %>
   <% if Docuseal.multitenant? || Accounts.can_send_emails?(@submission.account) %>
     <%= form_for '', url: send_submission_email_index_path, method: :post, html: { class: 'mr-azioni' } do |f| %>

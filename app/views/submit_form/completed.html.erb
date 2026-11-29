@@ -1,8 +1,8 @@
 <% completed_at = @submitter.completed_at || @submitter.submission.completed_at %>
 <%= render layout: 'missrevolution/scheda' do %>
   <%= render 'missrevolution/stato', ok: true, icona: 'circle_check',
-        titolo: @submitter.submission.name || @submitter.submission.template&.name,
-        testo: t(@submitter.with_signature_fields? ? 'missrevolution.stato.firmato_il' : 'missrevolution.stato.completato_il', data: l(completed_at.in_time_zone(@submitter.account.timezone).to_date, format: :long)) %>
+                                     titolo: @submitter.submission.name || @submitter.submission.template&.name,
+                                     testo: t(@submitter.with_signature_fields? ? 'missrevolution.stato.firmato_il' : 'missrevolution.stato.completato_il', data: l(completed_at.in_time_zone(@submitter.account.timezone).to_date, format: :long)) %>
   <div class="mr-azioni">
     <% if completed_at > 30.minutes.ago || (current_user && current_user.account.submitters.exists?(id: @submitter.id)) %>
       <download-button role="button" tabindex="0" aria-label="<%= t('missrevolution.stato.scarica') %>" data-src="<%= submit_form_documents_path(@submitter.slug) %>" class="mr-btn mr-btn--primario">

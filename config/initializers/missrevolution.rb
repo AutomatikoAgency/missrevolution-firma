@@ -19,7 +19,7 @@ module Missrevolution
   def source_url
     @source_url ||= begin
       ref = SOURCE_REF_FILE.exist? ? SOURCE_REF_FILE.read.strip : ''
-      ref.match?(/\A[\w.\-]+\z/) ? "#{REPOSITORY_URL}/tree/#{ref}" : REPOSITORY_URL
+      ref.match?(/\A[\w.-]+\z/) ? "#{REPOSITORY_URL}/tree/#{ref}" : REPOSITORY_URL
     end
   end
 end

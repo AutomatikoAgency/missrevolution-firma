@@ -1,6 +1,6 @@
 <%# archived %>
 <%= render layout: 'missrevolution/scheda' do %>
   <%= render 'missrevolution/stato', icona: 'x_circle',
-        titolo: @submitter.submission.name || @submitter.submission.template&.name,
-        testo: t('missrevolution.stato.annullato_html', nome: @submitter.account.name) %>
+                                     titolo: @submitter.submission.name || @submitter.submission.template&.name,
+                                     testo: t('missrevolution.stato.annullato_html', nome: @submitter.account.name) %>
 <% end %>

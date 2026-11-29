@@ -3,7 +3,7 @@
 <html data-theme="<%= mr_pubblica ? 'missrevolution' : 'docuseal' %>" lang="<%= I18n.locale %>">
   <head>
     <%= render(mr_pubblica ? 'missrevolution/head' : 'layouts/head_tags') %>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0<%= ", viewport-fit=cover" if mr_pubblica %>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0<%= ', viewport-fit=cover' if mr_pubblica %>">
     <%= csrf_meta_tags %>
     <% if ENV['ROLLBAR_CLIENT_TOKEN'] %>
       <meta name="rollbar-token" content="<%= ENV.fetch('ROLLBAR_CLIENT_TOKEN', nil) %>">

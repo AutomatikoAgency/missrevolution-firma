@@ -695,6 +695,7 @@
 
 <script>
 import FieldAreas from './areas'
+import acceptTouch from '../missrevolution/touch_action'
 import FormulaFieldAreas from './formula_areas'
 import AccessibilityAreas from './accessibility_areas'
 import ImageStep from './image_step'
@@ -1858,17 +1859,13 @@ export default {
     },
     submitSignerPanel (event) {
       if (document.documentElement.dataset.theme !== 'missrevolution' ||
-          this.currentField?.type !== 'signature') return
-
-      event.preventDefault()
+          this.currentField?.type !== 'signature' || !acceptTouch(event)) return
       const button = event.currentTarget
       if (!button.disabled) button.form.requestSubmit(button)
     },
     minimizeSignerPanel (event) {
-      if (document.documentElement.dataset.theme !== 'missrevolution') return
-
       // Dopo un tratto il browser può omettere il click sintetico del tocco.
-      event.preventDefault()
+      if (document.documentElement.dataset.theme !== 'missrevolution' || !acceptTouch(event)) return
       this.minimizeForm()
     },
     minimizeForm () {

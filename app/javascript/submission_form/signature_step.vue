@@ -359,6 +359,7 @@
 
 <script>
 import { IconAlertCircle, IconReload, IconCamera, IconSignature, IconTextSize, IconArrowsDiagonalMinimize2, IconQrcode, IconX } from '@tabler/icons-vue'
+import acceptTouch from '../missrevolution/touch_action'
 import { cropCanvasAndExportToPNG } from './crop_canvas'
 import { isValidSignatureCanvas, isCanvasBlocked } from './validate_signature'
 import SignaturePad from 'signature_pad'
@@ -734,9 +735,7 @@ export default {
       })
     },
     clearSignatureOnTouch (event) {
-      if (!this.branded) return
-
-      event.preventDefault()
+      if (!this.branded || !acceptTouch(event)) return
       this.clear()
       this.hideQr()
     },

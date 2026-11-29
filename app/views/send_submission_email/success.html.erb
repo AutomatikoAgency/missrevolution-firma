@@ -1,5 +1,6 @@
+<% stato = @copy_requested ? 'email_inviata' : (@recent_copy ? 'email_recente' : 'email_non_disponibile') %>
 <%= render layout: 'missrevolution/scheda' do %>
-  <%= render 'missrevolution/stato', ok: true, icona: 'mail',
-                                     titolo: t('missrevolution.stato.email_inviata_titolo'),
-                                     testo: t('missrevolution.stato.email_inviata_testo') %>
+  <%= render 'missrevolution/stato', ok: @copy_requested, icona: 'mail',
+                                     titolo: t("missrevolution.stato.#{stato}_titolo"),
+                                     testo: t("missrevolution.stato.#{stato}_testo") %>
 <% end %>

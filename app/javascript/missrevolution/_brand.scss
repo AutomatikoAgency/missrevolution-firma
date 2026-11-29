@@ -239,7 +239,7 @@ html[data-theme="missrevolution"] {
     appearance: none;
   }
   .mr-input::placeholder {
-    color: #9a9a9a;
+    color: #767676;
     font-weight: 400;
   }
   .mr-input:focus {
@@ -521,7 +521,7 @@ html[data-theme="missrevolution"] {
   }
   .base-input::placeholder,
   .base-textarea::placeholder {
-    color: #9a9a9a;
+    color: #767676;
     font-weight: 400;
   }
   .base-input:focus,
@@ -728,12 +728,12 @@ html[data-theme="missrevolution"] {
       min-height: 40px;
     }
     #scrollbox > .mx-auto {
-      padding-inline: 0;
+      padding-inline: 16px;
     }
     #signing_form_header {
-      margin-inline: -8px;
-      padding: 8px;
-      background: transparent;
+      margin-inline: 0;
+      padding: 8px 0;
+      background: var(--mr-canvas);
       border: 0;
     }
     #signing_form_header h1 {
@@ -759,7 +759,7 @@ html[data-theme="missrevolution"] {
   }
 }
 
-[data-theme="missrevolution"] {
+html[data-theme="missrevolution"] {
   .mr-btn__riga.hidden {
     display: none;
   }
@@ -770,17 +770,173 @@ html[data-theme="missrevolution"] {
   .completed-form .mr-piede--docuseal {
     margin-top: 12px;
   }
-  #signing_form_header download-button.btn,
-  scroll-buttons download-button.btn {
-    background: var(--mr-surface);
-    color: var(--mr-ink) !important;
-    border-color: var(--mr-line);
-    min-height: 44px;
+  #signing_form_header download-button,
+  scroll-buttons download-button,
+  main:has(#form_completed) #signing_form_header modal-button,
+  main:has(#form_completed) scroll-buttons,
+  #form_container:has(.completed-form) nav,
+  main:has(#form_completed) .field-area-active-label {
+    display: none !important;
   }
-  #signing_form_header download-button.btn:hover,
-  scroll-buttons download-button.btn:hover {
-    background: var(--mr-canvas);
-    border-color: var(--mr-field-line);
+  main:has(#form_completed) .field-area-active {
+    outline: 0 !important;
+    background: transparent !important;
+    border-color: transparent !important;
+  }
+  .field-area.bg-opacity-40:not(.field-area-active) {
+    border: 1px dashed var(--mr-brand-active) !important;
+    background: transparent !important;
+  }
+  #minimize_form_button,
+  #form_container .btn-xs,
+  #form_container .reupload-button,
+  #form_container .type-text-button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  #minimize_form_button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .steps-progress button::before {
+    content: '';
+    position: absolute;
+    inset: -17px -4px;
+  }
+  .steps-progress button {
+    position: relative;
+  }
+  .modal-box form[method="dialog"] button {
+    width: 44px;
+    height: 44px;
+    margin: -10px;
+  }
+  .modal-box [id$="-title"] {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+  .modal-box .label {
+    justify-content: flex-start;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .modal-box form[action$="/decline"] .base-button {
+    background: #fff;
+    color: var(--mr-danger) !important;
+    border-color: var(--mr-danger-line);
+  }
+  .modal-box form[action$="/decline"] .base-button:hover {
+    background: var(--mr-danger-soft);
+  }
+  .mr-stato__titolo {
+    margin: 0;
+  }
+  .mr-btn, .mr-input, .btn, .base-input {
+    transition: background-color 120ms ease, border-color 120ms ease,
+      box-shadow 120ms ease, color 120ms ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mr-btn, .mr-input, .btn, .base-input {
+      transition: none;
+    }
+  }
+  .mr-input::placeholder, .base-input::placeholder, .base-textarea::placeholder {
+    color: #767676;
+  }
+  .mr-input--codice::placeholder {
+    color: #c9c9c9;
+  }
+  .mr-data-vuota {
+    position: relative;
+  }
+  .mr-data-vuota::after {
+    content: 'gg/mm/aaaa';
+    position: absolute;
+    inset-inline: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #767676;
+    font-size: 18px;
+    text-align: center;
+    pointer-events: none;
+  }
+  .mr-data-vuota:focus-within::after {
+    display: none;
+  }
+  .mr-data-vuota:not(:focus-within) input::-webkit-datetime-edit {
+    color: transparent;
+  }
+  .mr-preview-header {
+    gap: 8px;
+  }
+  .mr-preview-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .mr-preview-title > span {
+    flex: 0 0 104px;
+  }
+  .mr-preview-title h1 {
+    font-size: clamp(16px, 2.2vw, 26px);
+    line-height: 1.5;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .mr-preview-header > .flex {
+    flex-shrink: 0;
+    gap: 8px;
+  }
+  .mr-preview-parties-toggle {
+    background: var(--mr-surface);
+    border-color: var(--mr-line);
+    color: var(--mr-ink) !important;
+  }
+  .mr-preview-dot {
+    background: var(--mr-success);
+  }
+  #parties_view img {
+    max-width: 100%;
+  }
+  @media (max-width: 767px) {
+    #signing_form_header + scroll-buttons .btn {
+      min-height: 44px;
+    }
+    .field-area-active-label {
+      top: 0;
+      bottom: auto;
+      left: auto;
+      right: 0;
+      max-width: 32vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mr-preview-header download-button .w-6,
+    .mr-preview-header a.white-button .w-6 {
+      width: 18px;
+      height: 18px;
+    }
+    .mr-preview-header download-button,
+    .mr-preview-header a.white-button {
+      min-width: 44px;
+      padding-inline: 11px;
+    }
+  }
+  @media (orientation: landscape) and (max-height: 549px) {
+    #form_container {
+      max-height: 70dvh;
+      overflow-y: auto;
+      padding-block: 10px;
+    }
+  }
+  @media (min-width: 1032px) {
+    #scrollbox > .mx-auto {
+      padding-inline: 0;
+    }
   }
   .mr-doc-top {
     margin-inline: -8px;

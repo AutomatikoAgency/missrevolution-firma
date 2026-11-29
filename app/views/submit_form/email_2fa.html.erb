@@ -1,6 +1,6 @@
 <% email = TextUtils.mask_email(@submitter.email, 2) if @submitter.email.present? %>
 <% inserimento = params[:status] == 'sent' || params[:status] == 'error' %>
-<% errore = params[:status] == 'error' %>
+<% errore = params[:status] == 'error' && flash[:alert].present? %>
 <%= render layout: 'missrevolution/scheda' do %>
   <% if @submitter.email.present? %>
     <% if inserimento %>

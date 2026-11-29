@@ -149,6 +149,10 @@ export default {
       const areaRef = this.areaRefs.find((a) => a.area === area)
 
       if (areaRef) {
+        if (document.documentElement.dataset.theme === 'missrevolution' &&
+            this.scrollAbovePanel(areaRef.$el)) {
+          return true
+        }
         if (this.isMobileContainer) {
           this.scrollInContainer(areaRef.$el)
         } else {
@@ -170,6 +174,24 @@ export default {
 
         return true
       }
+    },
+    scrollAbovePanel (target) {
+      const panel = document.getElementById('form_container')
+      if (!panel?.offsetHeight) return false
+
+      const header = document.getElementById('signing_form_header')
+      const area = target.getBoundingClientRect()
+      const top = Math.max(header?.getBoundingClientRect().bottom || 0, 0) + 30
+      const bottom = panel.getBoundingClientRect().top - 18
+      const offset = area.bottom > bottom ? area.bottom - bottom : Math.min(area.top - top, 0)
+
+      if (offset) {
+        const scrollbox = document.getElementById('scrollbox')
+        const scrollEl = this.isMobileContainer && scrollbox ? scrollbox : (this.scrollEl || window)
+        scrollEl.scrollBy({ top: offset, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+      }
+
+      return true
     },
     scrollInContainer (target) {
       const root = this.$root.$el.parentNode.getRootNode()

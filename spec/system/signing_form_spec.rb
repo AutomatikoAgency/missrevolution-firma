@@ -12,12 +12,12 @@ RSpec.describe 'Signing Form' do
     it 'displays only the email step when only email is required' do
       visit start_form_path(slug: template.slug)
 
-      expect(page).to have_content('You have been invited to submit a form')
-      expect(page).to have_content("Invited by #{account.name}")
-      expect(page).to have_field('Email', type: 'email', placeholder: 'Provide your email to start')
-      expect(page).not_to have_field('Phone', type: 'tel')
-      expect(page).not_to have_field('Name', type: 'text')
-      expect(page).to have_button('Start')
+      expect(page).to have_content('Sei stato invitato a inviare un modulo')
+      expect(page).to have_content("Invitato da #{account.name}")
+      expect(page).to have_field('Email', type: 'email', placeholder: 'Fornisci la tua email per iniziare')
+      expect(page).not_to have_field('Telefono', type: 'tel')
+      expect(page).not_to have_field('Nome', type: 'text')
+      expect(page).to have_button('Inizia')
     end
 
     it 'displays name, email, and phone fields together when all are required' do
@@ -25,12 +25,12 @@ RSpec.describe 'Signing Form' do
 
       visit start_form_path(slug: template.slug)
 
-      expect(page).to have_content('You have been invited to submit a form')
-      expect(page).to have_content("Invited by #{account.name}")
-      expect(page).to have_field('Email', type: 'email', placeholder: 'Provide your email')
-      expect(page).to have_field('Name', type: 'text', placeholder: 'Provide your name')
-      expect(page).to have_field('Phone', type: 'tel', placeholder: 'Provide your phone in international format')
-      expect(page).to have_button('Start')
+      expect(page).to have_content('Sei stato invitato a inviare un modulo')
+      expect(page).to have_content("Invitato da #{account.name}")
+      expect(page).to have_field('Email', type: 'email', placeholder: 'Fornisci la tua email')
+      expect(page).to have_field('Nome', type: 'text', placeholder: 'Fornisci il tuo nome')
+      expect(page).to have_field('Telefono', type: 'tel', placeholder: 'Fornisci il tuo telefono in formato internazionale')
+      expect(page).to have_button('Inizia')
     end
 
     it 'displays only the name step when only name is required' do
@@ -38,12 +38,12 @@ RSpec.describe 'Signing Form' do
 
       visit start_form_path(slug: template.slug)
 
-      expect(page).to have_content('You have been invited to submit a form')
-      expect(page).to have_content("Invited by #{account.name}")
-      expect(page).to have_field('Name', type: 'text', placeholder: 'Provide your name to start')
-      expect(page).not_to have_field('Phone', type: 'tel')
+      expect(page).to have_content('Sei stato invitato a inviare un modulo')
+      expect(page).to have_content("Invitato da #{account.name}")
+      expect(page).to have_field('Nome', type: 'text', placeholder: 'Fornisci il tuo nome per iniziare')
+      expect(page).not_to have_field('Telefono', type: 'tel')
       expect(page).not_to have_field('Email', type: 'email')
-      expect(page).to have_button('Start')
+      expect(page).to have_button('Inizia')
     end
 
     it 'displays only the phone step when only phone is required' do
@@ -51,13 +51,13 @@ RSpec.describe 'Signing Form' do
 
       visit start_form_path(slug: template.slug)
 
-      expect(page).to have_content('You have been invited to submit a form')
-      expect(page).to have_content("Invited by #{account.name}")
-      expect(page).to have_field('Phone', type: 'tel',
-                                          placeholder: 'Provide your phone in international format to start')
-      expect(page).not_to have_field('Name', type: 'text')
+      expect(page).to have_content('Sei stato invitato a inviare un modulo')
+      expect(page).to have_content("Invitato da #{account.name}")
+      expect(page).to have_field('Telefono', type: 'tel',
+                                          placeholder: 'Fornisci il tuo telefono in formato internazionale per iniziare')
+      expect(page).not_to have_field('Nome', type: 'text')
       expect(page).not_to have_field('Email', type: 'email')
-      expect(page).to have_button('Start')
+      expect(page).to have_button('Inizia')
     end
 
     it 'prevents starting the form if phone is not in international format' do
@@ -65,9 +65,9 @@ RSpec.describe 'Signing Form' do
 
       visit start_form_path(slug: template.slug)
 
-      fill_in 'Phone', with: '12345'
+      fill_in 'Telefono', with: '12345'
 
-      expect { click_button 'Start' }.not_to(change { current_path })
+      expect { click_button 'Inizia' }.not_to(change { current_path })
     end
 
     it 'prevents starting the form if email is invali' do
@@ -75,7 +75,7 @@ RSpec.describe 'Signing Form' do
 
       fill_in 'Email', with: 'invalid-email'
 
-      expect { click_button 'Start' }.not_to(change { current_path })
+      expect { click_button 'Inizia' }.not_to(change { current_path })
     end
 
     it 'completes the form' do
@@ -83,60 +83,60 @@ RSpec.describe 'Signing Form' do
 
       # Submit's email step
       fill_in 'Email', with: 'john.dou@example.com'
-      click_button 'Start'
+      click_button 'Inizia'
 
       # Text step
       fill_in 'First Name', with: 'John'
-      click_button 'next'
+      click_button 'Avanti'
 
       # Date step
       fill_in 'Birthday', with: I18n.l(20.years.ago, format: '%Y-%m-%d')
-      click_button 'next'
+      click_button 'Avanti'
 
       # Checkbox step
       check 'Do you agree?'
-      click_button 'next'
+      click_button 'Avanti'
 
       # Radio step
       choose 'Boy'
-      click_button 'next'
+      click_button 'Avanti'
 
       # Signature step
       draw_canvas
-      click_button 'next'
+      click_button 'Avanti'
 
       # Number step
       fill_in 'House number', with: '123'
-      click_button 'next'
+      click_button 'Avanti'
 
       # Multiple choice step
       %w[Red Blue].each { |color| check color }
-      click_button 'next'
+      click_button 'Avanti'
 
       # Select step
       select 'Male', from: 'Gender'
-      click_button 'next'
+      click_button 'Avanti'
 
       # Initials step
       draw_canvas
-      click_button 'next'
+      click_button 'Avanti'
 
       # Image step
       find('#dropzone').click
       find('input[type="file"]', visible: false).attach_file(Rails.root.join('spec/fixtures/sample-image.png'))
-      click_button 'next'
+      click_button 'Avanti'
 
       # File step
       find('#dropzone').click
       find('input[type="file"]', visible: false).attach_file(Rails.root.join('spec/fixtures/sample-document.pdf'))
-      click_button 'next'
+      click_button 'Avanti'
 
       # Cell step
       fill_in 'Cell code', with: '123'
       find('#submit_form_button').click
 
-      expect(page).to have_button('Download')
-      expect(page).to have_content('Document has been signed!')
+      expect(page).to have_button('Scarica la tua copia')
+      expect(page).to have_content('Documento firmato')
 
       submitter = template.submissions.last.submitters.last
 
@@ -168,62 +168,62 @@ RSpec.describe 'Signing Form' do
 
       # Submit's name, email, and phone step
       fill_in 'Email', with: 'john.dou@example.com'
-      fill_in 'Name', with: 'John Doe'
-      fill_in 'Phone', with: '+17732298825'
-      click_button 'Start'
+      fill_in 'Nome', with: 'John Doe'
+      fill_in 'Telefono', with: '+17732298825'
+      click_button 'Inizia'
 
       # Text step
       fill_in 'First Name', with: 'John'
-      click_button 'next'
+      click_button 'Avanti'
 
       # Date step
       fill_in 'Birthday', with: I18n.l(20.years.ago, format: '%Y-%m-%d')
-      click_button 'next'
+      click_button 'Avanti'
 
       # Checkbox step
       check 'Do you agree?'
-      click_button 'next'
+      click_button 'Avanti'
 
       # Radio step
       choose 'Boy'
-      click_button 'next'
+      click_button 'Avanti'
 
       # Signature step
       draw_canvas
-      click_button 'next'
+      click_button 'Avanti'
 
       # Number step
       fill_in 'House number', with: '123'
-      click_button 'next'
+      click_button 'Avanti'
 
       # Multiple choice step
       %w[Red Blue].each { |color| check color }
-      click_button 'next'
+      click_button 'Avanti'
 
       # Select step
       select 'Male', from: 'Gender'
-      click_button 'next'
+      click_button 'Avanti'
 
       # Initials step
       draw_canvas
-      click_button 'next'
+      click_button 'Avanti'
 
       # Image step
       find('#dropzone').click
       find('input[type="file"]', visible: false).attach_file(Rails.root.join('spec/fixtures/sample-image.png'))
-      click_button 'next'
+      click_button 'Avanti'
 
       # File step
       find('#dropzone').click
       find('input[type="file"]', visible: false).attach_file(Rails.root.join('spec/fixtures/sample-document.pdf'))
-      click_button 'next'
+      click_button 'Avanti'
 
       # Cell step
       fill_in 'Cell code', with: '123'
       find('#submit_form_button').click
 
-      expect(page).to have_button('Download')
-      expect(page).to have_content('Document has been signed!')
+      expect(page).to have_button('Scarica la tua copia')
+      expect(page).to have_content('Documento firmato')
 
       submitter = template.submissions.last.submitters.last
 
@@ -259,10 +259,10 @@ RSpec.describe 'Signing Form' do
       visit start_form_path(slug: template.slug)
 
       fill_in 'Email', with: 'john.dou@example.com'
-      fill_in 'Name', with: 'John Doe'
+      fill_in 'Nome', with: 'John Doe'
 
       expect do
-        click_button 'Start'
+        click_button 'Inizia'
       end.to change { ActionMailer::Base.deliveries.count }.by(1)
 
       email = ActionMailer::Base.deliveries.last
@@ -270,48 +270,48 @@ RSpec.describe 'Signing Form' do
 
       fill_in 'one_time_code', with: code
 
-      click_button 'Submit'
+      click_button 'Invia'
 
       fill_in 'First Name', with: 'John'
-      click_button 'next'
+      click_button 'Avanti'
 
       fill_in 'Birthday', with: I18n.l(20.years.ago, format: '%Y-%m-%d')
-      click_button 'next'
+      click_button 'Avanti'
 
       check 'Do you agree?'
-      click_button 'next'
+      click_button 'Avanti'
 
       choose 'Boy'
-      click_button 'next'
+      click_button 'Avanti'
 
       draw_canvas
-      click_button 'next'
+      click_button 'Avanti'
 
       fill_in 'House number', with: '123'
-      click_button 'next'
+      click_button 'Avanti'
 
       %w[Red Blue].each { |color| check color }
-      click_button 'next'
+      click_button 'Avanti'
 
       select 'Male', from: 'Gender'
-      click_button 'next'
+      click_button 'Avanti'
 
       draw_canvas
-      click_button 'next'
+      click_button 'Avanti'
 
       find('#dropzone').click
       find('input[type="file"]', visible: false).attach_file(Rails.root.join('spec/fixtures/sample-image.png'))
-      click_button 'next'
+      click_button 'Avanti'
 
       find('#dropzone').click
       find('input[type="file"]', visible: false).attach_file(Rails.root.join('spec/fixtures/sample-document.pdf'))
-      click_button 'next'
+      click_button 'Avanti'
 
       fill_in 'Cell code', with: '123'
       find('#submit_form_button').click
 
-      expect(page).to have_button('Download')
-      expect(page).to have_content('Document has been signed!')
+      expect(page).to have_button('Scarica la tua copia')
+      expect(page).to have_content('Documento firmato')
 
       submitter = template.submissions.last.submitters.last
 
@@ -352,56 +352,56 @@ RSpec.describe 'Signing Form' do
     it 'complete the form' do
       # Text step
       fill_in 'First Name', with: 'John'
-      click_button 'next'
+      click_button 'Avanti'
 
       # Date step
       fill_in 'Birthday', with: I18n.l(20.years.ago, format: '%Y-%m-%d')
-      click_button 'next'
+      click_button 'Avanti'
 
       # Checkbox step
       check 'Do you agree?'
-      click_button 'next'
+      click_button 'Avanti'
 
       # Radio step
       choose 'Boy'
-      click_button 'next'
+      click_button 'Avanti'
 
       # Signature step
       draw_canvas
-      click_button 'next'
+      click_button 'Avanti'
 
       # Number step
       fill_in 'House number', with: '123'
-      click_button 'next'
+      click_button 'Avanti'
 
       # Multiple choice step
       %w[Red Blue].each { |color| check color }
-      click_button 'next'
+      click_button 'Avanti'
 
       # Select step
       select 'Male', from: 'Gender'
-      click_button 'next'
+      click_button 'Avanti'
 
       # Initials step
       draw_canvas
-      click_button 'next'
+      click_button 'Avanti'
 
       # Image step
       find('#dropzone').click
       find('input[type="file"]', visible: false).attach_file(Rails.root.join('spec/fixtures/sample-image.png'))
-      click_button 'next'
+      click_button 'Avanti'
 
       # File step
       find('#dropzone').click
       find('input[type="file"]', visible: false).attach_file(Rails.root.join('spec/fixtures/sample-document.pdf'))
-      click_button 'next'
+      click_button 'Avanti'
 
       # Cell step
       fill_in 'Cell code', with: '123'
       find('#submit_form_button').click
 
-      expect(page).to have_button('Download')
-      expect(page).to have_content('Document has been signed!')
+      expect(page).to have_button('Scarica la tua copia')
+      expect(page).to have_content('Documento firmato')
 
       submitter.reload
 
@@ -440,12 +440,12 @@ RSpec.describe 'Signing Form' do
       input = find_field('First Name')
 
       expect(input[:required]).to be_truthy
-      expect(input[:placeholder]).to eq 'Type here...'
+      expect(input[:placeholder]).to eq 'Scrivi qui'
 
       fill_in 'First Name', with: 'Mary'
       find('#submit_form_button').click
 
-      expect(page).to have_content('Form has been completed!')
+      expect(page).to have_content('Documento completato')
 
       submitter.reload
 
@@ -453,24 +453,19 @@ RSpec.describe 'Signing Form' do
       expect(field_value(submitter, 'First Name')).to eq 'Mary'
     end
 
-    it 'toggle multiple text button' do
+    it 'keeps the field on one line and saves its text' do
       visit submit_form_path(slug: submitter.slug)
 
       input = find_field('First Name')
 
       expect(input.tag_name).to eq('input')
 
-      find(:css, 'div[data-tip="Toggle Multiline Text"]').click
-
-      input = find_field('First Name')
-
-      expect(input.tag_name).to eq('textarea')
-      expect(page).not_to have_selector(:css, 'div[data-tip="Toggle Multiline Text"]')
+      expect(page).to have_no_css('.toggle-multiline-text-button')
 
       fill_in 'First Name', with: 'Very long text'
       find('#submit_form_button').click
 
-      expect(page).to have_content('Form has been completed!')
+      expect(page).to have_content('Documento completato')
 
       submitter.reload
 
@@ -496,7 +491,7 @@ RSpec.describe 'Signing Form' do
       fill_in 'Birthday', with: I18n.l(25.years.ago, format: '%Y-%m-%d')
       find('#submit_form_button').click
 
-      expect(page).to have_content('Form has been completed!')
+      expect(page).to have_content('Documento completato')
 
       submitter.reload
 
@@ -504,14 +499,19 @@ RSpec.describe 'Signing Form' do
       expect(field_value(submitter, 'Birthday')).to eq 25.years.ago.strftime('%Y-%m-%d')
     end
 
-    it 'pre-fills the current date into the form field' do
+    it 'requires the user to enter a date explicitly' do
       visit submit_form_path(slug: submitter.slug)
 
       input = find_field('Birthday')
 
       expect(input[:value]).to eq ''
 
-      click_button 'Set Today'
+      expect(page).to have_no_css('.set-current-date-button')
+      find('#submit_form_button').click
+      expect(page).to have_text('Compila tutti i campi per continuare.')
+      expect(submitter.reload.completed_at).to be_nil
+
+      fill_in 'Birthday', with: Time.zone.today.strftime('%Y-%m-%d')
 
       input = find_field('Birthday')
 
@@ -519,7 +519,7 @@ RSpec.describe 'Signing Form' do
 
       find('#submit_form_button').click
 
-      expect(page).to have_content('Form has been completed!')
+      expect(page).to have_content('Documento completato')
 
       submitter.reload
 
@@ -541,7 +541,7 @@ RSpec.describe 'Signing Form' do
       check 'Do you agree?'
       find('#submit_form_button').click
 
-      expect(page).to have_content('Form has been completed!')
+      expect(page).to have_content('Documento completato')
 
       submitter.reload
 
@@ -565,7 +565,7 @@ RSpec.describe 'Signing Form' do
       choose 'Boy'
       find('#submit_form_button').click
 
-      expect(page).to have_content('Form has been completed!')
+      expect(page).to have_content('Documento completato')
 
       submitter.reload
 
@@ -586,9 +586,9 @@ RSpec.describe 'Signing Form' do
 
       find('#expand_form_button').click
       draw_canvas
-      click_button 'Sign and Complete'
+      click_button 'Firma e invia'
 
-      expect(page).to have_content('Document has been signed!')
+      expect(page).to have_content('Documento firmato')
 
       submitter.reload
 
@@ -602,22 +602,21 @@ RSpec.describe 'Signing Form' do
       find('#expand_form_button').click
       page.find('canvas').click([], { x: 150, y: 100 })
 
-      alert_text = page.accept_alert do
-        click_button 'Sign and Complete'
-      end
+      click_button 'Firma e invia'
 
-      expect(alert_text).to eq 'Signature is too small or simple. Please redraw.'
+      expect(page).to have_css('[role="alert"]', text: "La firma è troppo piccola. Rifalla un po' più grande.")
+      expect(submitter.reload.completed_at).to be_nil
     end
 
     it 'completes the form if the canvas is typed' do
       visit submit_form_path(slug: submitter.slug)
 
       find('#expand_form_button').click
-      click_button 'Type'
+      click_button 'Scrivi'
       fill_in 'signature_text_input', with: 'John Doe'
-      click_button 'Sign and Complete'
+      click_button 'Firma e invia'
 
-      expect(page).to have_content('Document has been signed!')
+      expect(page).to have_content('Documento firmato')
 
       submitter.reload
 
@@ -642,10 +641,10 @@ RSpec.describe 'Signing Form' do
 
       find('#expand_form_button').click
       draw_canvas
-      select 'Approved'
-      click_button 'Sign and Complete'
+      select 'Approvato'
+      click_button 'Firma e invia'
 
-      expect(page).to have_content('Document has been signed!')
+      expect(page).to have_content('Documento firmato')
 
       submitter.reload
 
@@ -667,12 +666,12 @@ RSpec.describe 'Signing Form' do
       input = find_field('House number')
 
       expect(input[:required]).to be_truthy
-      expect(input[:placeholder]).to eq 'Type here...'
+      expect(input[:placeholder]).to eq 'Scrivi qui'
 
       fill_in 'House number', with: '4'
       find('#submit_form_button').click
 
-      expect(page).to have_content('Form has been completed!')
+      expect(page).to have_content('Documento completato')
 
       submitter.reload
 
@@ -694,7 +693,7 @@ RSpec.describe 'Signing Form' do
       %w[Red Green].each { |color| check color }
       find('#submit_form_button').click
 
-      expect(page).to have_content('Form has been completed!')
+      expect(page).to have_content('Documento completato')
 
       submitter.reload
 
@@ -717,7 +716,7 @@ RSpec.describe 'Signing Form' do
 
       find('#submit_form_button').click
 
-      expect(page).to have_content('Form has been completed!')
+      expect(page).to have_content('Documento completato')
 
       submitter.reload
 
@@ -740,7 +739,7 @@ RSpec.describe 'Signing Form' do
       fill_in 'initials_text_input', with: 'John Doe'
       find('#submit_form_button').click
 
-      expect(page).to have_content('Document has been signed!')
+      expect(page).to have_content('Documento firmato')
 
       submitter.reload
 
@@ -752,11 +751,11 @@ RSpec.describe 'Signing Form' do
       visit submit_form_path(slug: submitter.slug)
 
       find('#expand_form_button').click
-      click_button 'Draw'
+      click_button 'Disegna iniziali'
       draw_canvas
       find('#submit_form_button').click
 
-      expect(page).to have_content('Document has been signed!')
+      expect(page).to have_content('Documento firmato')
 
       submitter.reload
 
@@ -764,18 +763,16 @@ RSpec.describe 'Signing Form' do
       expect(field_value(submitter, 'Initials')).to be_present
     end
 
-    it 'completes the form if the initials is uploaded' do
+    it 'offers drawn or typed initials without photo upload' do
       visit submit_form_path(slug: submitter.slug)
 
       find('#expand_form_button').click
-      find('span[data-tip="Click to upload"]').click
-      find('input[type="file"]', visible: false).attach_file(Rails.root.join('spec/fixtures/sample-image.png'))
-
-      sleep 0.1
+      expect(page).to have_no_css('.upload-image-button')
+      fill_in 'initials_text_input', with: 'John Doe'
 
       find('#submit_form_button').click
 
-      expect(page).to have_content('Document has been signed!')
+      expect(page).to have_content('Documento firmato')
 
       submitter.reload
 
@@ -799,7 +796,7 @@ RSpec.describe 'Signing Form' do
       find('input[type="file"]', visible: false).attach_file(Rails.root.join('spec/fixtures/sample-image.png'))
       find('#submit_form_button').click
 
-      expect(page).to have_content('Form has been completed!')
+      expect(page).to have_content('Documento completato')
 
       submitter.reload
 
@@ -823,7 +820,7 @@ RSpec.describe 'Signing Form' do
       find('input[type="file"]', visible: false).attach_file(Rails.root.join('spec/fixtures/sample-document.pdf'))
       find('#submit_form_button').click
 
-      expect(page).to have_content('Form has been completed!')
+      expect(page).to have_content('Documento completato')
 
       submitter.reload
 
@@ -845,12 +842,12 @@ RSpec.describe 'Signing Form' do
       input = find_field('Cell code')
 
       expect(input[:required]).to be_truthy
-      expect(input[:placeholder]).to eq 'Type here...'
+      expect(input[:placeholder]).to eq 'Scrivi qui'
 
       fill_in 'Cell code', with: '456'
       find('#submit_form_button').click
 
-      expect(page).to have_content('Form has been completed!')
+      expect(page).to have_content('Documento completato')
 
       submitter.reload
 
@@ -909,7 +906,7 @@ RSpec.describe 'Signing Form' do
         {
           'uuid' => 'c6e013ae-f9f6-4b3a-ad33-b7e772a0a49f',
           'submitter_uuid' => submitter.uuid,
-          'name' => 'Phone',
+          'name' => 'Telefono',
           'type' => 'text',
           'required' => false,
           'preferences' => {},
@@ -957,97 +954,97 @@ RSpec.describe 'Signing Form' do
 
     it 'completes the form and saves the conditional field when all required fields are filled' do
       visit submit_form_path(slug: submitter.slug)
-      fill_in 'Full Name (optional)', with: 'John Doe'
-      click_button 'next'
+      fill_in 'Full Name (facoltativo)', with: 'John Doe'
+      click_button 'Avanti'
 
-      fill_in 'Email (optional)', with: 'john.due@example.com'
-      click_button 'next'
+      fill_in 'Email (facoltativo)', with: 'john.due@example.com'
+      click_button 'Avanti'
 
-      fill_in 'Phone (optional)', with: '+1 (773) 229-8825'
-      click_button 'next'
+      fill_in 'Phone (facoltativo)', with: '+1 (773) 229-8825'
+      click_button 'Avanti'
 
       fill_in 'Comment', with: 'This is a comment'
       find('#submit_form_button').click
 
-      expect(page).to have_content('Form has been completed!')
+      expect(page).to have_content('Documento completato')
 
       submitter.reload
 
       expect(submitter.completed_at).to be_present
       expect(field_value(submitter, 'Full Name')).to eq 'John Doe'
       expect(field_value(submitter, 'Email')).to eq 'john.due@example.com'
-      expect(field_value(submitter, 'Phone')).to eq '+1 (773) 229-8825'
+      expect(field_value(submitter, 'Telefono')).to eq '+1 (773) 229-8825'
       expect(field_value(submitter, 'Comment')).to eq 'This is a comment'
     end
 
     it 'completes the form and saves the conditional field when minimum required fields are filled' do
       visit submit_form_path(slug: submitter.slug)
-      fill_in 'Full Name (optional)', with: 'John Doe'
-      click_button 'next'
+      fill_in 'Full Name (facoltativo)', with: 'John Doe'
+      click_button 'Avanti'
 
-      fill_in 'Email (optional)', with: 'john.due@example.com'
-      click_button 'next'
+      fill_in 'Email (facoltativo)', with: 'john.due@example.com'
+      click_button 'Avanti'
 
-      fill_in 'Phone (optional)', with: ''
-      click_button 'next'
+      fill_in 'Phone (facoltativo)', with: ''
+      click_button 'Avanti'
 
       fill_in 'Comment', with: 'This is a comment'
       find('#submit_form_button').click
 
-      expect(page).to have_content('Form has been completed!')
+      expect(page).to have_content('Documento completato')
 
       submitter.reload
 
       expect(submitter.completed_at).to be_present
       expect(field_value(submitter, 'Full Name')).to eq 'John Doe'
       expect(field_value(submitter, 'Email')).to eq 'john.due@example.com'
-      expect(field_value(submitter, 'Phone')).to be_empty
+      expect(field_value(submitter, 'Telefono')).to be_empty
       expect(field_value(submitter, 'Comment')).to eq 'This is a comment'
     end
 
     it 'completes the form without saving the conditional field when not enough fields are filled' do
       visit submit_form_path(slug: submitter.slug)
 
-      fill_in 'Full Name (optional)', with: 'Jane Doe'
-      click_button 'next'
+      fill_in 'Full Name (facoltativo)', with: 'Jane Doe'
+      click_button 'Avanti'
 
-      fill_in 'Email (optional)', with: ''
-      click_button 'next'
+      fill_in 'Email (facoltativo)', with: ''
+      click_button 'Avanti'
 
-      fill_in 'Phone (optional)', with: ''
+      fill_in 'Phone (facoltativo)', with: ''
       find('#submit_form_button').click
 
-      expect(page).to have_content('Form has been completed!')
+      expect(page).to have_content('Documento completato')
 
       submitter.reload
 
       expect(submitter.completed_at).to be_present
       expect(field_value(submitter, 'Full Name')).to eq 'Jane Doe'
       expect(field_value(submitter, 'Email')).to be_empty
-      expect(field_value(submitter, 'Phone')).to be_empty
+      expect(field_value(submitter, 'Telefono')).to be_empty
       expect(field_value(submitter, 'Comment')).to be_nil
     end
 
     it 'completes the form without saving the conditional field when only partial fields are filled' do
       visit submit_form_path(slug: submitter.slug)
 
-      fill_in 'Full Name (optional)', with: ''
-      click_button 'next'
+      fill_in 'Full Name (facoltativo)', with: ''
+      click_button 'Avanti'
 
-      fill_in 'Email (optional)', with: 'john.due@example.com'
-      click_button 'next'
+      fill_in 'Email (facoltativo)', with: 'john.due@example.com'
+      click_button 'Avanti'
 
-      fill_in 'Phone (optional)', with: '+1 (773) 229-8825'
+      fill_in 'Phone (facoltativo)', with: '+1 (773) 229-8825'
       find('#submit_form_button').click
 
-      expect(page).to have_content('Form has been completed!')
+      expect(page).to have_content('Documento completato')
 
       submitter.reload
 
       expect(submitter.completed_at).to be_present
       expect(field_value(submitter, 'Full Name')).to be_empty
       expect(field_value(submitter, 'Email')).to eq 'john.due@example.com'
-      expect(field_value(submitter, 'Phone')).to eq '+1 (773) 229-8825'
+      expect(field_value(submitter, 'Telefono')).to eq '+1 (773) 229-8825'
       expect(field_value(submitter, 'Comment')).to be_nil
     end
   end
@@ -1086,28 +1083,26 @@ RSpec.describe 'Signing Form' do
         sign_in author
         visit start_form_path(slug: template.slug)
         fill_in 'Email', with: author.email
-        click_button 'Start'
+        click_button 'Inizia'
 
-        expect(page).to have_content('This submission has multiple signers, which prevents the use of a sharing link ' \
-                                     "as it's unclear which signer is responsible for specific fields. " \
-                                     'To resolve this, follow this guide to define the default signer details.')
-        expect(page).to have_link('guide', href: 'https://www.docuseal.com/resources/pre-filling-recipients')
+        expect(page).to have_content('Questa sottomissione ha più firmatari')
+        expect(page).to have_link('guida', href: 'https://www.docuseal.com/resources/pre-filling-recipients')
       end
 
       it 'shows a "Not found" error message if a logged-out user associated with the template account opens the link' do
         visit start_form_path(slug: template.slug)
         fill_in 'Email', with: author.email
-        click_button 'Start'
+        click_button 'Inizia'
 
-        expect(page).to have_content('Not found')
+        expect(page).to have_content('Non trovato')
       end
 
       it 'shows a "Not found" error message if an unrelated user opens the link' do
         visit start_form_path(slug: template.slug)
         fill_in 'Email', with: 'john.doe@example.com'
-        click_button 'Start'
+        click_button 'Inizia'
 
-        expect(page).to have_content('Not found')
+        expect(page).to have_content('Non trovato')
       end
     end
   end
@@ -1124,17 +1119,17 @@ RSpec.describe 'Signing Form' do
       end
 
       it 'shows a warning that the shared link is disabled and provides an option to enable it' do
-        expect(page).to have_content('Share link is currently disabled')
+        expect(page).to have_content('Il link condiviso è attualmente disabilitato')
         expect(page).to have_content(template.name)
-        expect(page).to have_button('Enable shared link')
+        expect(page).to have_button('Abilita link condiviso')
       end
 
       it 'enables the shared link' do
         expect do
-          click_button 'Enable shared link'
+          click_button 'Abilita link condiviso'
         end.to change { template.reload.shared_link }.from(false).to(true)
 
-        expect(page).to have_content('You have been invited to submit a form')
+        expect(page).to have_content('Sei stato invitato a inviare un modulo')
       end
     end
   end
@@ -1150,12 +1145,12 @@ RSpec.describe 'Signing Form' do
 
     it 'sends completed email' do
       fill_in 'First Name', with: 'Adam'
-      click_on 'next'
+      click_on 'Avanti'
       draw_canvas
 
-      click_on 'Sign and Complete'
+      click_on 'Firma e invia'
 
-      expect(page).to have_content('Document has been signed!')
+      expect(page).to have_content('Documento firmato')
       expect(ProcessSubmitterCompletionJob.jobs.size).to eq(1)
     end
   end
@@ -1170,9 +1165,9 @@ RSpec.describe 'Signing Form' do
 
       find('#decline_button').click
       fill_in 'reason', with: 'I do not agree with the terms'
-      within('dialog[open]') { click_button 'Decline' }
+      within('dialog[open]') { click_button 'Rifiuta' }
 
-      expect(page).to have_content('Form has been declined')
+      expect(page).to have_content('Hai rifiutato questo documento')
 
       submitter.reload
 
@@ -1194,9 +1189,9 @@ RSpec.describe 'Signing Form' do
 
       find('#delegate_button').click
       fill_in 'email', with: 'delegate@example.com'
-      within('dialog[open]') { click_button 'Delegate' }
+      within('dialog[open]') { click_button 'Delega' }
 
-      expect(page).to have_content('Document has been delegated')
+      expect(page).to have_content('Il documento è stato delegato')
 
       submitter.reload
 
@@ -1220,19 +1215,19 @@ RSpec.describe 'Signing Form' do
     it 'completes the form if the one-time password is filled correctly' do
       visit submit_form_path(slug: submitter.slug)
 
-      click_button 'Send verification code'
+      click_button 'Inviami il codice'
 
       email = ActionMailer::Base.deliveries.last
-      one_time_code = email.body.encoded[%r{<b>(\d{6})</b>}, 1]
+      one_time_code = Nokogiri::HTML(email.html_part&.body&.decoded || email.body.decoded).at_css('td[bgcolor="#fff5df"]').text.strip
 
       fill_in 'one_time_code', with: one_time_code
 
-      click_button 'Submit'
+      click_button 'Apri il documento'
 
       fill_in 'First Name', with: 'Mary'
       find('#submit_form_button').click
 
-      expect(page).to have_content('Form has been completed!')
+      expect(page).to have_content('Documento completato')
 
       submitter.reload
 
@@ -1243,31 +1238,35 @@ RSpec.describe 'Signing Form' do
     it "doesn't complete the form if the one-time code is invalid" do
       visit submit_form_path(slug: submitter.slug)
 
-      click_button 'Send verification code'
+      click_button 'Inviami il codice'
       fill_in 'one_time_code', with: '123456'
-      click_button 'Submit'
+      click_button 'Apri il documento'
 
-      expect(page).to have_content 'Invalid code'
+      expect(page).to have_content 'Il codice non è corretto. Controllalo e riprova.'
     end
 
     it 'completes the form after resending the one time code' do
       visit submit_form_path(slug: submitter.slug)
 
-      click_button 'Send verification code'
+      click_button 'Inviami il codice'
 
       find('#resend_label').click
+      expect(page).to have_text('Hai appena chiesto un codice.')
+      submitter.submission_events.where(event_type: 'send_2fa_email').update_all(created_at: 16.seconds.ago)
+      find('#resend_label').click
+      expect(page).to have_text('Ti abbiamo inviato un nuovo codice.')
 
       email = ActionMailer::Base.deliveries.last
-      one_time_code = email.body.encoded[%r{<b>(\d{6})</b>}, 1]
+      one_time_code = Nokogiri::HTML(email.html_part&.body&.decoded || email.body.decoded).at_css('td[bgcolor="#fff5df"]').text.strip
 
       fill_in 'one_time_code', with: one_time_code
 
-      click_button 'Submit'
+      click_button 'Apri il documento'
 
       fill_in 'First Name', with: 'Mary'
       find('#submit_form_button').click
 
-      expect(page).to have_content('Form has been completed!')
+      expect(page).to have_content('Documento completato')
 
       submitter.reload
 
@@ -1287,30 +1286,30 @@ RSpec.describe 'Signing Form' do
       submission.update(template_fields: template.fields)
     end
 
-    it 'shows header complete button and hides download after filling required fields' do
+    it 'shows the header completion action only after required fields and hides partial download' do
       visit submit_form_path(slug: submitter.slug)
 
-      expect(page).to have_button('Decline')
-      expect(page).to have_css('download-button[aria-label="Download"]', visible: true)
+      expect(page).to have_button('Rifiuta')
+      expect(page).to have_no_css('#signing_form_header download-button')
       expect(page).not_to have_css('#complete_button_container button')
 
       fill_in 'First Name', with: 'John Doe'
-      click_button 'next'
+      click_button 'Avanti'
 
       expect(page).to have_css('#complete_button_container button')
-      expect(page).to have_button('Decline')
-      expect(page).to have_css('download-button[aria-label="Download"]', visible: :hidden)
+      expect(page).to have_button('Rifiuta')
+      expect(page).to have_no_css('#signing_form_header download-button')
     end
 
     it 'completes the form via header complete button skipping optional fields' do
       visit submit_form_path(slug: submitter.slug)
 
       fill_in 'First Name', with: 'John Doe'
-      click_button 'next'
+      click_button 'Avanti'
 
       find('#complete_button_container button').click
 
-      expect(page).to have_content('Form has been completed!')
+      expect(page).to have_content('Documento completato')
 
       submitter.reload
 

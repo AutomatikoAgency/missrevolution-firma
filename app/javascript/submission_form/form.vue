@@ -1147,6 +1147,10 @@ export default {
     },
     submitButtonText () {
       if (this.alwaysMinimize) {
+        if (document.documentElement.dataset.theme === 'missrevolution' &&
+            this.currentField?.type === 'signature' && !this.findNextStep(this.currentStep)) {
+          return this.t('sign_and_complete')
+        }
         return this.t('submit')
       } else if (!this.onlyRequiredFields && this.stepFields.length === this.currentStep + 1) {
         if (this.currentField.type === 'signature') {
@@ -1341,6 +1345,11 @@ export default {
     }
   },
   watch: {
+    isFormVisible (visible) {
+      if (visible && document.documentElement.dataset.theme === 'missrevolution') {
+        this.$nextTick(() => requestAnimationFrame(() => this.scrollIntoField(this.currentField)))
+      }
+    },
     expand (value) {
       this.isFormVisible = value
     },
@@ -1372,6 +1381,10 @@ export default {
   },
   mounted () {
     this.submittedValues = JSON.parse(JSON.stringify(this.values))
+
+    if (this.isFormVisible && document.documentElement.dataset.theme === 'missrevolution') {
+      this.$nextTick(() => requestAnimationFrame(() => this.scrollIntoField(this.currentField)))
+    }
 
     screen?.orientation?.addEventListener('change', this.onOrientationChange)
 
@@ -1732,7 +1745,7 @@ export default {
     },
     scrollIntoField (field) {
       if (this.enableScrollIntoField) {
-        return this.$refs.areas.scrollIntoField(field)
+        return this.$refs.areas?.scrollIntoField(field)
       }
     },
     scrollIntoArea (area) {

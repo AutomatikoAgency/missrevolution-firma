@@ -45,7 +45,7 @@ export default {
   email_has_been_sent: 'Email inviata. Controlla la tua casella.',
   failed_to_download_files: 'Non siamo riusciti a scaricare il documento. Riprova.',
   mr_completato_testo:
-    'Grazie! Miss Revolution ha ricevuto il tuo documento. Riceverai un\'email con il link per scaricare la tua copia. Ora puoi chiudere questa pagina.',
+    'Grazie! Miss Revolution ha ricevuto il tuo documento. Scarica subito la tua copia con il pulsante qui sotto.',
   // lettori di schermo
   enter_screen_reader_mode: 'Attiva la modalità per lettori di schermo'
 }

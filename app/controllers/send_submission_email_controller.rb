@@ -21,7 +21,10 @@ class SendSubmissionEmailController < ApplicationController
 
       @submitter = submission.submitters.order(:completed_at).find_by(email: params[:email].to_s.downcase)
 
-      return redirect_to submissions_preview_completed_path(params[:submission_slug], status: :error) unless @submitter
+      unless @submitter
+        flash[:copy_email] = params[:email].to_s
+        return redirect_to submissions_preview_completed_path(params[:submission_slug], status: :error)
+      end
     else
       @submitter = Submitter.find_by!(slug: params[:submitter_slug])
     end
@@ -29,7 +32,12 @@ class SendSubmissionEmailController < ApplicationController
     if @submitter && completed_submitter?(@submitter)
       RateLimit.call("send-email-#{@submitter.id}", limit: 2, ttl: 5.minutes)
 
-      SubmitterMailer.documents_copy_email(@submitter, sig: true).deliver_later! if can_send?(@submitter)
+      unless @submitter.account.archived_at?
+        @recent_copy = recently_sent?(@submitter)
+        @copy_requested = !@recent_copy
+
+        SubmitterMailer.documents_copy_email(@submitter, sig: true).deliver_later! if @copy_requested
+      end
     end
 
     respond_to do |f|
@@ -44,11 +52,8 @@ class SendSubmissionEmailController < ApplicationController
     submitter.completed_at? || (submitter.viewer? && submitter.submission.completed_at?)
   end
 
-  def can_send?(submitter)
-    return false if submitter.account.archived_at?
-    return false if EmailEvent.exists?(tag: :submitter_documents_copy, email: submitter.email, emailable: submitter,
+  def recently_sent?(submitter)
+    EmailEvent.exists?(tag: :submitter_documents_copy, email: submitter.email, emailable: submitter,
                                        event_type: :send, created_at: SEND_DURATION.ago..Time.current)
-
-    true
   end
 end

@@ -13,6 +13,52 @@ import SubmitForm from './elements/submit_form'
 import ModalButton from './elements/modal_button'
 import NativeAction from './elements/native_action'
 
+if (document.documentElement.dataset.theme === 'missrevolution') {
+  const feedback = new WeakMap()
+
+  document.addEventListener('invalid', (event) => {
+    const field = event.target
+    if (!field.validity.valueMissing && !field.validity.typeMismatch) return
+
+    const email = field.type === 'email'
+    const message = email ? 'Scrivi il tuo indirizzo email.' : 'Compila questo campo per continuare.'
+    field.setCustomValidity(message)
+    field.setAttribute('aria-invalid', 'true')
+
+    if (!feedback.has(field)) {
+      const hint = document.createElement('p')
+      hint.className = 'mr-errore-campo'
+      hint.id = `mr-obbligatorio-${field.id || field.name}`
+      hint.setAttribute('role', 'alert')
+      hint.textContent = email ? message : 'Compila tutti i campi per continuare.'
+      const attributes = field.getAttribute('aria-describedby')
+      field.setAttribute('aria-describedby', [attributes, hint.id].filter(Boolean).join(' '))
+      if (field.form?.id === 'steps_form') {
+        document.getElementById('submit_form_button').after(hint)
+      } else {
+        field.after(hint)
+      }
+      feedback.set(field, { hint, attributes })
+    }
+  }, true)
+
+  document.addEventListener('input', (event) => {
+    const field = event.target
+    const error = feedback.get(field)
+    if (!error) return
+
+    field.setCustomValidity('')
+    field.removeAttribute('aria-invalid')
+    if (error.attributes) {
+      field.setAttribute('aria-describedby', error.attributes)
+    } else {
+      field.removeAttribute('aria-describedby')
+    }
+    error.hint.remove()
+    feedback.delete(field)
+  })
+}
+
 const safeRegisterElement = (name, element, options = {}) => !window.customElements.get(name) && window.customElements.define(name, element, options)
 
 safeRegisterElement('download-button', DownloadButton)

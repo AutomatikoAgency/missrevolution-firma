@@ -47,7 +47,10 @@
       <MarkdownContent :string="field.description" />
     </div>
     <AppearsOn :field="field" />
-    <div class="text-center flex">
+    <div
+      class="text-center flex"
+      :class="{ 'mr-data-vuota': branded && inputType === 'date' && !value }"
+    >
       <input
         :id="field.uuid"
         ref="input"
@@ -104,6 +107,9 @@ export default {
   },
   emits: ['update:model-value', 'focus', 'submit'],
   computed: {
+    branded () {
+      return document.documentElement.dataset.theme === 'missrevolution'
+    },
     formatType () {
       const format = this.field.preferences?.format || ''
 

@@ -16,7 +16,7 @@ RSpec.describe 'Submission Preview' do
       end
 
       it 'completes the form' do
-        expect(page).to have_content('Not completed')
+        expect(page).to have_content('Non ancora completato')
       end
     end
 
@@ -33,16 +33,29 @@ RSpec.describe 'Submission Preview' do
 
         it "sends a copy to the submitter's email" do
           fill_in 'Email', with: submission.submitters.first.email
-          click_button 'Send copy to Email'
+          click_button 'Ricevi una copia via email'
 
-          expect(page).to have_content('Email has been sent.')
+          expect(page).to have_content('Email inviata')
+        end
+
+        it 'explains when a recent copy prevents sending another email' do
+          submitter = submission.submitters.first
+          EmailEvent.create!(event_type: 'send', tag: 'submitter_documents_copy', email: submitter.email,
+                             event_datetime: Time.current, emailable: submitter, message_id: SecureRandom.uuid)
+
+          fill_in 'Email', with: submitter.email
+          click_button 'Ricevi una copia via email'
+
+          expect(page).to have_content('Ti abbiamo già scritto')
+          expect(page).to have_no_content('Email inviata')
         end
 
         it 'shows an error for an email not associated with the submission' do
           fill_in 'Email', with: 'john.due@example.com'
-          click_button 'Send copy to Email'
+          click_button 'Ricevi una copia via email'
 
-          expect(page).to have_content('Please enter your email address associated with the completed submission.')
+          expect(page).to have_field('Email', with: 'john.due@example.com')
+          expect(page).to have_content("Scrivi l'indirizzo email con cui hai firmato il documento.")
         end
       end
 
@@ -54,7 +67,7 @@ RSpec.describe 'Submission Preview' do
 
         expect(page).to have_content(template.name)
         expect(page).not_to have_field('Email')
-        expect(page).not_to have_content('Send copy to Email')
+        expect(page).not_to have_content('Ricevi una copia via email')
       end
     end
   end

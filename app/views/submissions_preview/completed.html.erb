@@ -11,13 +11,14 @@
     </div>
   <% end %>
   <% if Docuseal.multitenant? || Accounts.can_send_emails?(@submission.account) %>
+    <p class="mr-testo"><%= t('missrevolution.stato.copia_spiegazione') %></p>
     <%= form_for '', url: send_submission_email_index_path, method: :post, html: { class: 'mr-azioni' } do |f| %>
       <div dir="auto" class="mr-campo">
         <%= f.hidden_field :submission_slug, value: @submission.slug %>
         <%= f.label :email, t('missrevolution.stato.email') %>
-        <%= f.email_field :email, value: current_user&.email || params[:email], required: true, class: 'mr-input', placeholder: t('missrevolution.stato.email_segnaposto'), 'aria-invalid': ('true' if params[:status] == 'error') %>
+        <%= f.email_field :email, value: flash[:copy_email] || current_user&.email || params[:email], required: true, autocomplete: 'email', inputmode: 'email', class: 'mr-input', placeholder: t('missrevolution.stato.email_segnaposto'), aria: { invalid: ('true' if params[:status] == 'error'), describedby: ('mr_copia_errore' if params[:status] == 'error') } %>
         <% if params[:status] == 'error' %>
-          <p class="mr-errore-campo" role="alert">
+          <p id="mr_copia_errore" class="mr-errore-campo" role="alert">
             <%= t('please_enter_your_email_address_associated_with_the_completed_submission') %>
           </p>
         <% end %>

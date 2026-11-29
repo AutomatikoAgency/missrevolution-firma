@@ -155,6 +155,13 @@
     >
       {{ t('mr_firma_aiuto') }}
     </p>
+    <p
+      v-if="signatureError"
+      class="mr-msg mr-msg--errore"
+      role="alert"
+    >
+      {{ signatureError }}
+    </p>
     <input
       :value="modelValue || computedPreviousValue"
       type="hidden"
@@ -475,6 +482,7 @@ export default {
   data () {
     return {
       isSignatureStarted: false,
+      signatureError: '',
       isShowQr: false,
       isOtherReason: false,
       isUsePreviousValue: true,
@@ -550,6 +558,7 @@ export default {
       }
 
       this.pad.addEventListener('endStroke', () => {
+        this.signatureError = ''
         this.isSignatureStarted = true
 
         this.$emit('start')
@@ -621,10 +630,12 @@ export default {
       if (canvas) {
         const width = canvas.parentNode.clientWidth
         const height = width / (this.branded && width < 480 ? 1.9 : 3)
+        const landscape = this.branded && matchMedia('(orientation: landscape) and (max-height: 549px)').matches
+        const visibleHeight = landscape ? Math.min(height, window.innerHeight * 0.27) : height
 
         // Le dimensioni del canvas sono intere anche quando scala e altezza sono frazionarie.
         const pixelWidth = Math.floor(width * scale)
-        const pixelHeight = Math.floor(height * scale)
+        const pixelHeight = Math.floor(visibleHeight * scale)
 
         if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
           canvas.width = pixelWidth
@@ -720,6 +731,7 @@ export default {
       })
     },
     clear () {
+      this.signatureError = ''
       this.pad.clear()
 
       this.isSignatureStarted = false
@@ -730,6 +742,7 @@ export default {
       }
     },
     updateWrittenSignature (e) {
+      this.signatureError = ''
       this.isSignatureStarted = !!e.target.value
 
       const canvas = this.$refs.canvas
@@ -952,7 +965,16 @@ export default {
         return Promise.reject(error)
       })
     },
+    showSignatureError (key) {
+      const message = this.t(key)
+      if (this.branded) {
+        this.signatureError = message
+      } else {
+        alert(message)
+      }
+    },
     async submit () {
+      this.signatureError = ''
       if (this.computedPrefillData) {
         return this.submitPrefillAttachment()
       }
@@ -968,13 +990,13 @@ export default {
       if (this.isSignatureStarted && this.pad.toData().length > 0 && !isValidSignatureCanvas(this.pad.toData())) {
         if (this.field.required === true || this.pad.toData().length > 0) {
           if (isCanvasBlocked()) {
-            alert(this.t('browser_privacy_settings_block_canvas'))
+            this.showSignatureError('browser_privacy_settings_block_canvas')
 
             if (window.Rollbar) {
               window.Rollbar.info('Canvas blocked')
             }
           } else {
-            alert(this.t('signature_is_too_small_or_simple_please_redraw'))
+            this.showSignatureError('signature_is_too_small_or_simple_please_redraw')
           }
 
           return Promise.reject(new Error('Image too small or simple'))
@@ -1043,13 +1065,13 @@ export default {
         }).catch((error) => {
           if (this.field.required === true) {
             if (isCanvasBlocked()) {
-              alert(this.t('browser_privacy_settings_block_canvas'))
+              this.showSignatureError('browser_privacy_settings_block_canvas')
 
               if (window.Rollbar) {
                 window.Rollbar.info('Canvas blocked')
               }
             } else {
-              alert(this.t('signature_is_too_small_or_simple_please_redraw'))
+              this.showSignatureError('signature_is_too_small_or_simple_please_redraw')
             }
 
             return reject(error)

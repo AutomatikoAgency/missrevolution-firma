@@ -1,3 +1,4 @@
+<% mr_preview = local_assigns[:is_preview] && controller_name == 'submissions_preview' %>
 <% content_for(:native_title, @submission.name || @submission.template&.name) if turbo_native_app? %>
 <% native_tab = (params[:tab] == 'recipients' ? 'recipients' : 'document') if turbo_native_app? %>
 <% if local_assigns[:is_preview] %>
@@ -14,12 +15,19 @@
 <% is_generating = @submission.variables_schema.present? && @submission.template_schema.to_a.any? { |item| item['dynamic'] && @submission.schema_documents.none? { |e| e.uuid == item['attachment_uuid'] } } %>
 <div style="max-width: 1600px" class="mx-auto pl-4">
   <% unless native_tab == 'recipients' %>
-    <div class="flex justify-between items-center pr-4 sticky top-0 md:relative z-10 bg-base-100 <%= 'py-1.5' unless turbo_native_app? %>">
+    <div class="flex justify-between items-center pr-4 <%= 'mr-preview-header' if mr_preview %> sticky top-0 md:relative z-10 bg-base-100 <%= 'py-1.5' unless turbo_native_app? %>">
       <% unless turbo_native_app? %>
-        <a href="<%= signed_in? && @submission.account_id == current_account&.id && @submission.template ? template_path(@submission.template) : '/' %>" class="flex items-center space-x-3 py-1">
+        <% preview_title = capture do %>
           <span><%= render 'submissions/logo' %></span>
           <h1 class="text-xl md:text-3xl font-semibold focus:text-clip" style="overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;"><% (@submission.name || @submission.template&.name).to_s.split(/(_)/).each do |item| %><%= item %><wbr><% end %></h1>
-        </a>
+        <% end %>
+        <% if mr_preview %>
+          <div class="mr-preview-title"><%= preview_title %></div>
+        <% else %>
+          <a href="<%= signed_in? && @submission.account_id == current_account&.id && @submission.template ? template_path(@submission.template) : '/' %>" class="flex items-center space-x-3 py-1">
+            <%= preview_title %>
+          </a>
+        <% end %>
       <% end %>
       <% if is_generating %>
         <div class="alert py-2" style="width: fit-content; position: absolute; left: 50%; transform: translateX(-50%)">
@@ -62,7 +70,7 @@
           <% show_combined_download = @submission.completed_at? && !is_combined_enabled %>
           <% show_unarchive = signed_in? && can?(:destroy, @submission) && @submission.archived_at? && @submission.completed_at? %>
           <% show_event_log_download = signed_in? && can?(:manage, :event_log_download) && can?(:read, @submission) %>
-          <% show_download_dropdown = show_combined_download || show_event_log_download || show_unarchive %>
+          <% show_download_dropdown = !mr_preview && (show_combined_download || show_event_log_download || show_unarchive) %>
           <% if @submission.completed_at? || !is_combined_enabled %>
             <div class="join relative">
               <native-action data-label="<%= t('download') %>" data-icon="download">
@@ -219,7 +227,7 @@
             <div class="group border border-base-300 rounded-md px-2 py-1 mb-1">
               <div class="flex items-center justify-between">
                 <div class="flex items-center space-x-1">
-                  <span class="mx-1 w-3 h-3 shrink-0 rounded-full <%= colors[index % 10] %>"></span>
+                  <span class="mx-1 w-3 h-3 shrink-0 rounded-full <%= mr_preview ? 'mr-preview-dot' : colors[index % 10] %>"></span>
                   <span class="text-lg" dir="auto">
                     <%= (@submission.template_submitters || @submission.template.submitters).find { |e| e['uuid'] == submitter&.uuid }&.dig('name') || "#{(index + 1).ordinalize} Submitter" %>
                   </span>
@@ -336,7 +344,7 @@
               <% next if field['type'] == 'heading' || field['type'] == 'strikethrough' %>
               <% next if field['type'] == 'signature' && submitter && !submitter.completed_at? %>
               <div class="pt-2.5 border-b border-base-300">
-                <div class="text-xs font-medium uppercase mb-0.5" dir="auto">
+                <div class="text-xs font-medium <%= 'uppercase' unless mr_preview %> mb-0.5" dir="auto">
                   <%= field['name'].presence || "#{t("#{field['type']}_field")} #{submitter_field_counters[field['type']]}" %>
                 </div>
                 <div dir="auto">
@@ -390,7 +398,7 @@
     <native-action data-placement="tab" data-native="tab" data-label="<%= t('recipients') %>" data-haptic="true" data-url="<%= tab_submission_path(@submission, tab: 'recipients') %>"></native-action>
   <% elsif !native_tab %>
     <toggle-visible data-element-ids="<%= %w[document_view parties_view].to_json %>">
-      <label class="md:hidden btn btn-sm btn-neutral text-white text-base z-10 fixed bottom-2 right-2 h-16 shadow-lg">
+      <label class="<%= 'mr-preview-parties-toggle' if mr_preview %> md:hidden btn btn-sm btn-neutral text-white text-base z-10 fixed bottom-2 right-2 h-16 shadow-lg">
         <input type="checkbox" class="peer hidden" data-action="click:toggle-visible#trigger">
         <span class="peer-checked:hidden flex items-center space-x-2">
           <%= svg_icon('users', class: 'w-8 h-8') %>

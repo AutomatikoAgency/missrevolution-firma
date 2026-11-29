@@ -799,6 +799,9 @@ html[data-theme="missrevolution"] {
     align-items: center;
     justify-content: center;
   }
+  #form_container button[aria-label="Riduci"]:not(#minimize_form_button) {
+    display: none;
+  }
   .steps-progress button::before {
     content: '';
     position: absolute;
@@ -891,7 +894,7 @@ html[data-theme="missrevolution"] {
     flex-shrink: 0;
     gap: 8px;
   }
-  .mr-preview-parties-toggle {
+  label.mr-preview-parties-toggle.btn-neutral {
     background: var(--mr-surface);
     border-color: var(--mr-line);
     color: var(--mr-ink) !important;
@@ -928,9 +931,20 @@ html[data-theme="missrevolution"] {
   }
   @media (orientation: landscape) and (max-height: 549px) {
     #form_container {
-      max-height: 70dvh;
+      max-height: 60dvh;
       overflow-y: auto;
-      padding-block: 10px;
+      padding-block: 8px;
+    }
+    #form_container .mr-firma-aiuto {
+      font-size: 12px;
+      line-height: 16px;
+    }
+    #form_container .base-button {
+      min-height: 44px;
+      padding-block: 8px;
+    }
+    #form_container nav {
+      margin-top: 4px;
     }
   }
   @media (min-width: 1032px) {

@@ -54,6 +54,6 @@ class SendSubmissionEmailController < ApplicationController
 
   def recently_sent?(submitter)
     EmailEvent.exists?(tag: :submitter_documents_copy, email: submitter.email, emailable: submitter,
-                                       event_type: :send, created_at: SEND_DURATION.ago..Time.current)
+                       event_type: :send, created_at: SEND_DURATION.ago..Time.current)
   end
 end

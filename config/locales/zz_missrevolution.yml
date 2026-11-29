@@ -52,7 +52,7 @@ it: &mr
       email: "Email"
       email_segnaposto: "La tua email"
       copia_spiegazione: "Per sicurezza, scrivi l’email con cui hai firmato: ti inviamo il link per scaricare la copia."
-      email_recente_titolo: "Ti abbiamo già scritto"
+      email_recente_titolo: "Ti abbiamo già scritto da poco"
       email_recente_testo: "Per sicurezza il link si può chiedere una volta ogni 30 minuti: riprova più tardi."
       email_non_disponibile_titolo: "Copia non disponibile"
       email_non_disponibile_testo: "Per informazioni contatta Miss Revolution."

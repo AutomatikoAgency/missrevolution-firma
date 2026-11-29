@@ -631,7 +631,7 @@ export default {
         const width = canvas.parentNode.clientWidth
         const height = width / (this.branded && width < 480 ? 1.9 : 3)
         const landscape = this.branded && matchMedia('(orientation: landscape) and (max-height: 549px)').matches
-        const visibleHeight = landscape ? Math.min(height, window.innerHeight * 0.27) : height
+        const visibleHeight = landscape ? Math.min(height, window.innerHeight * 0.22) : height
 
         // Le dimensioni del canvas sono intere anche quando scala e altezza sono frazionarie.
         const pixelWidth = Math.floor(width * scale)

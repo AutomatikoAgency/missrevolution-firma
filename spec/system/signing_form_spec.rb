@@ -29,7 +29,8 @@ RSpec.describe 'Signing Form' do
       expect(page).to have_content("Invitato da #{account.name}")
       expect(page).to have_field('Email', type: 'email', placeholder: 'Fornisci la tua email')
       expect(page).to have_field('Nome', type: 'text', placeholder: 'Fornisci il tuo nome')
-      expect(page).to have_field('Telefono', type: 'tel', placeholder: 'Fornisci il tuo telefono in formato internazionale')
+      expect(page).to have_field('Telefono', type: 'tel',
+                                            placeholder: 'Fornisci il tuo telefono in formato internazionale')
       expect(page).to have_button('Inizia')
     end
 
@@ -53,8 +54,8 @@ RSpec.describe 'Signing Form' do
 
       expect(page).to have_content('Sei stato invitato a inviare un modulo')
       expect(page).to have_content("Invitato da #{account.name}")
-      expect(page).to have_field('Telefono', type: 'tel',
-                                          placeholder: 'Fornisci il tuo telefono in formato internazionale per iniziare')
+      placeholder = 'Fornisci il tuo telefono in formato internazionale per iniziare'
+      expect(page).to have_field('Telefono', type: 'tel', placeholder:)
       expect(page).not_to have_field('Nome', type: 'text')
       expect(page).not_to have_field('Email', type: 'email')
       expect(page).to have_button('Inizia')
@@ -751,7 +752,7 @@ RSpec.describe 'Signing Form' do
       visit submit_form_path(slug: submitter.slug)
 
       find('#expand_form_button').click
-      click_button 'Disegna iniziali'
+      click_button 'A mano'
       draw_canvas
       find('#submit_form_button').click
 
@@ -906,7 +907,7 @@ RSpec.describe 'Signing Form' do
         {
           'uuid' => 'c6e013ae-f9f6-4b3a-ad33-b7e772a0a49f',
           'submitter_uuid' => submitter.uuid,
-          'name' => 'Telefono',
+          'name' => 'Phone',
           'type' => 'text',
           'required' => false,
           'preferences' => {},
@@ -973,7 +974,7 @@ RSpec.describe 'Signing Form' do
       expect(submitter.completed_at).to be_present
       expect(field_value(submitter, 'Full Name')).to eq 'John Doe'
       expect(field_value(submitter, 'Email')).to eq 'john.due@example.com'
-      expect(field_value(submitter, 'Telefono')).to eq '+1 (773) 229-8825'
+      expect(field_value(submitter, 'Phone')).to eq '+1 (773) 229-8825'
       expect(field_value(submitter, 'Comment')).to eq 'This is a comment'
     end
 
@@ -998,7 +999,7 @@ RSpec.describe 'Signing Form' do
       expect(submitter.completed_at).to be_present
       expect(field_value(submitter, 'Full Name')).to eq 'John Doe'
       expect(field_value(submitter, 'Email')).to eq 'john.due@example.com'
-      expect(field_value(submitter, 'Telefono')).to be_empty
+      expect(field_value(submitter, 'Phone')).to be_empty
       expect(field_value(submitter, 'Comment')).to eq 'This is a comment'
     end
 
@@ -1021,7 +1022,7 @@ RSpec.describe 'Signing Form' do
       expect(submitter.completed_at).to be_present
       expect(field_value(submitter, 'Full Name')).to eq 'Jane Doe'
       expect(field_value(submitter, 'Email')).to be_empty
-      expect(field_value(submitter, 'Telefono')).to be_empty
+      expect(field_value(submitter, 'Phone')).to be_empty
       expect(field_value(submitter, 'Comment')).to be_nil
     end
 
@@ -1044,7 +1045,7 @@ RSpec.describe 'Signing Form' do
       expect(submitter.completed_at).to be_present
       expect(field_value(submitter, 'Full Name')).to be_empty
       expect(field_value(submitter, 'Email')).to eq 'john.due@example.com'
-      expect(field_value(submitter, 'Telefono')).to eq '+1 (773) 229-8825'
+      expect(field_value(submitter, 'Phone')).to eq '+1 (773) 229-8825'
       expect(field_value(submitter, 'Comment')).to be_nil
     end
   end
@@ -1218,7 +1219,8 @@ RSpec.describe 'Signing Form' do
       click_button 'Inviami il codice'
 
       email = ActionMailer::Base.deliveries.last
-      one_time_code = Nokogiri::HTML(email.html_part&.body&.decoded || email.body.decoded).at_css('td[bgcolor="#fff5df"]').text.strip
+      body = Nokogiri::HTML(email.html_part&.body&.decoded || email.body.decoded)
+      one_time_code = body.at_css('td[bgcolor="#fff5df"]').text.strip
 
       fill_in 'one_time_code', with: one_time_code
 
@@ -1257,7 +1259,8 @@ RSpec.describe 'Signing Form' do
       expect(page).to have_text('Ti abbiamo inviato un nuovo codice.')
 
       email = ActionMailer::Base.deliveries.last
-      one_time_code = Nokogiri::HTML(email.html_part&.body&.decoded || email.body.decoded).at_css('td[bgcolor="#fff5df"]').text.strip
+      body = Nokogiri::HTML(email.html_part&.body&.decoded || email.body.decoded)
+      one_time_code = body.at_css('td[bgcolor="#fff5df"]').text.strip
 
       fill_in 'one_time_code', with: one_time_code
 

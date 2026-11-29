@@ -195,7 +195,7 @@ class SubmitterMailer < ApplicationMailer
       end
 
     I18n.with_locale(locale || submitter.account.locale) do
-      mail(to: submitter.email, from:, subject: I18n.t('email_verification'))
+      mail(to: submitter.email, from:, subject: I18n.t('missrevolution.mail.oggetto_codice', locale: :it))
     end
   end
 

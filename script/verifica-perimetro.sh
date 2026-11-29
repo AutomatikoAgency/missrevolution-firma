@@ -15,6 +15,7 @@ app/javascript/(form|application)\.scss|app/javascript/form\.js|
 app/javascript/missrevolution/.*|
 app/javascript/submission_form/(signature_step|completed)\.vue|
 app/controllers/(application|send_submission_email)_controller\.rb|
+app/mailers/submitter_mailer\.rb|
 app/views/missrevolution/.*|
 app/views/layouts/(form|plain|mailer)\.html\.erb|
 app/views/shared/_powered_by\.html\.erb|
@@ -37,4 +38,7 @@ fi
 # application_controller.rb: ammesse solo le due righe della lingua del firmatario.
 righe="$(git diff --numstat "refs/tags/${base}" HEAD -- app/controllers/application_controller.rb | awk '{print $1+$2}')"
 [ "${righe:-0}" -le 2 ] || { echo "application_controller.rb: modifiche oltre la riga della lingua"; exit 1; }
+# La mail OTP usa una propria chiave, distinta dall’etichetta del registro di audit.
+righe="$(git diff --numstat "refs/tags/${base}" HEAD -- app/mailers/submitter_mailer.rb | awk '{print $1+$2}')"
+[ "${righe:-0}" -le 2 ] || { echo "submitter_mailer.rb: modifiche oltre l'oggetto della mail OTP"; exit 1; }
 echo "perimetro rispettato rispetto a ${base}"

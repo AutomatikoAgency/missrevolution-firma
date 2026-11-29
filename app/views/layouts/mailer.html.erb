@@ -8,12 +8,6 @@
     <% if mr_firmatario %>
     <meta name="color-scheme" content="light only">
     <meta name="supported-color-schemes" content="light only">
-    <style>
-      .mr-corpo p { margin: 0 0 16px 0; }
-      .mr-corpo p:last-child { margin-bottom: 0; }
-      .mr-corpo a { color: #242424; }
-      .mr-piede-mail a { color: #6b6b6b; }
-    </style>
     <% end %>
   </head>
   <% if mr_firmatario %>
@@ -29,16 +23,18 @@
               </td>
             </tr>
             <tr>
-              <td class="mr-corpo" style="padding:20px 32px 28px 32px;font:400 16px/24px <%= mr_font %>;color:#242424;">
+              <td style="padding:20px 32px 28px 32px;font:400 16px/24px <%= mr_font %>;color:#242424;">
                 <%= yield %>
               </td>
             </tr>
           </table>
           <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;">
             <tr>
-              <td align="center" class="mr-piede-mail" style="padding:16px 32px 0 32px;font:400 12px/18px <%= mr_font %>;color:#6b6b6b;">
-                <%= render 'shared/email_attribution' %>
-                <%= render 'missrevolution/source' %>
+              <td align="center" style="padding:16px 32px 0 32px;font:400 12px/18px <%= mr_font %>;color:#6b6b6b;">
+                <%= t(:powered_by, locale: :it) %>
+                <a href="<%= Docuseal::PRODUCT_EMAIL_URL %>/open" style="color:#6b6b6b;"><%= Docuseal.product_name %></a>
+                · <a href="<%= Missrevolution.source_url %>" style="color:#6b6b6b;"><%= t('missrevolution.piede.sorgente', locale: :it) %></a>
+                <br><%= t('missrevolution.piede.modificata', locale: :it) %>
               </td>
             </tr>
           </table>

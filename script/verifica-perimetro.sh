@@ -23,7 +23,7 @@ app/views/submit_form/(email_2fa|completed|expired|archived|declined|show)\.html
 app/views/submissions_preview/completed\.html\.erb|
 app/views/send_submission_email/success\.html\.erb|
 app/views/submissions/_logo\.html\.erb|
-app/views/submitter_mailer/(invitation_email|documents_copy_email|otp_verification_email)\.html\.erb|
+app/views/submitter_mailer/(invitation_email|invitation_view_email|documents_copy_email|otp_verification_email)\.html\.erb|
 app/views/errors/(404|422|500)\.html(\.erb)?|
 public/brand/.*
 )$'

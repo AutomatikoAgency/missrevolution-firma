@@ -29,8 +29,8 @@ RSpec.describe 'Signing Form' do
       expect(page).to have_content("Invitato da #{account.name}")
       expect(page).to have_field('Email', type: 'email', placeholder: 'Fornisci la tua email')
       expect(page).to have_field('Nome', type: 'text', placeholder: 'Fornisci il tuo nome')
-      expect(page).to have_field('Telefono', type: 'tel',
-                                            placeholder: 'Fornisci il tuo telefono in formato internazionale')
+      placeholder = 'Fornisci il tuo telefono in formato internazionale'
+      expect(page).to have_field('Telefono', type: 'tel', placeholder:)
       expect(page).to have_button('Inizia')
     end
 

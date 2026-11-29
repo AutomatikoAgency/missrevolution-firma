@@ -1,10 +1,11 @@
 <% completed_at = @submitter.completed_at || @submitter.submission.completed_at %>
+<% download_available = completed_at > 30.minutes.ago || (current_user && current_user.account.submitters.exists?(id: @submitter.id)) %>
 <%= render layout: 'missrevolution/scheda' do %>
   <%= render 'missrevolution/stato', ok: true, icona: 'circle_check',
                                      titolo: @submitter.submission.name || @submitter.submission.template&.name,
                                      testo: t(@submitter.with_signature_fields? ? 'missrevolution.stato.firmato_il' : 'missrevolution.stato.completato_il', data: l(completed_at.in_time_zone(@submitter.account.timezone).to_date, format: :long)) %>
   <div class="mr-azioni">
-    <% if completed_at > 30.minutes.ago || (current_user && current_user.account.submitters.exists?(id: @submitter.id)) %>
+    <% if download_available %>
       <download-button role="button" tabindex="0" aria-label="<%= t('missrevolution.stato.scarica') %>" data-src="<%= submit_form_documents_path(@submitter.slug) %>" class="mr-btn mr-btn--primario">
         <span class="mr-btn__riga" data-target="download-button.defaultButton">
           <%= svg_icon('download', class: '') %>
@@ -18,7 +19,7 @@
     <% end %>
     <% if (Docuseal.multitenant? || Accounts.can_send_emails?(@submitter.account)) && @submitter.email.present? %>
       <toggle-submit>
-        <%= button_to button_title(title: t('missrevolution.stato.copia_email'), disabled_with: t('missrevolution.stato.copia_invio'), icon: svg_icon('mail', class: '')), send_submission_email_index_path, params: { submitter_slug: @submitter.slug }, class: 'mr-btn mr-btn--secondario' %>
+        <%= button_to button_title(title: t('missrevolution.stato.copia_email'), disabled_with: t('missrevolution.stato.copia_invio'), icon: svg_icon('mail', class: '')), send_submission_email_index_path, params: { submitter_slug: @submitter.slug }, class: "mr-btn #{download_available ? 'mr-btn--secondario' : 'mr-btn--primario'}" %>
       </toggle-submit>
     <% end %>
     <% undefined_submitters = Templates.filter_undefined_submitters(@submitter.submission.template_submitters) %>

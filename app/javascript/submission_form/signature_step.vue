@@ -160,7 +160,8 @@
       class="mr-msg mr-msg--errore"
       role="alert"
     >
-      {{ signatureError }}
+      <IconAlertCircle aria-hidden="true" />
+      <span>{{ signatureError }}</span>
     </p>
     <input
       :value="modelValue || computedPreviousValue"
@@ -356,7 +357,7 @@
 </template>
 
 <script>
-import { IconReload, IconCamera, IconSignature, IconTextSize, IconArrowsDiagonalMinimize2, IconQrcode, IconX } from '@tabler/icons-vue'
+import { IconAlertCircle, IconReload, IconCamera, IconSignature, IconTextSize, IconArrowsDiagonalMinimize2, IconQrcode, IconX } from '@tabler/icons-vue'
 import { cropCanvasAndExportToPNG } from './crop_canvas'
 import { isValidSignatureCanvas, isCanvasBlocked } from './validate_signature'
 import SignaturePad from 'signature_pad'
@@ -372,6 +373,7 @@ const scale = 3
 export default {
   name: 'SignatureStep',
   components: {
+    IconAlertCircle,
     AppearsOn,
     IconReload,
     FileDropzone,

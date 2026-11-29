@@ -18,10 +18,15 @@ if (document.documentElement.dataset.theme === 'missrevolution') {
 
   document.addEventListener('invalid', (event) => {
     const field = event.target
-    if (!field.validity.valueMissing && !field.validity.typeMismatch) return
+    const code = field.id === 'one_time_code'
+    if (!field.validity.valueMissing && !field.validity.typeMismatch && !(code && field.validity.patternMismatch)) return
 
     const email = field.type === 'email'
-    const message = email ? 'Scrivi il tuo indirizzo email.' : 'Compila questo campo per continuare.'
+    const declineReason = field.matches('form[action$="/decline"] textarea[name="reason"]')
+    const hintText = code
+      ? 'Scrivi il codice di 6 cifre che hai ricevuto per email.'
+      : declineReason ? 'Scrivi il motivo per continuare.' : email ? 'Scrivi il tuo indirizzo email.' : null
+    const message = hintText || 'Compila questo campo per continuare.'
     field.setCustomValidity(message)
     field.setAttribute('aria-invalid', 'true')
 
@@ -30,7 +35,7 @@ if (document.documentElement.dataset.theme === 'missrevolution') {
       hint.className = 'mr-errore-campo'
       hint.id = `mr-obbligatorio-${field.id || field.name}`
       hint.setAttribute('role', 'alert')
-      hint.textContent = email ? message : 'Compila tutti i campi per continuare.'
+      hint.textContent = hintText || 'Compila tutti i campi per continuare.'
       const attributes = field.getAttribute('aria-describedby')
       field.setAttribute('aria-describedby', [attributes, hint.id].filter(Boolean).join(' '))
       if (field.form?.id === 'steps_form') {

@@ -142,8 +142,10 @@ html[data-theme="missrevolution"] {
     background: var(--mr-brand);
     color: var(--mr-ink);
   }
-  .mr-btn--primario:hover {
-    background: var(--mr-brand-hover);
+  @media (hover: hover) {
+    .mr-btn--primario:hover {
+      background: var(--mr-brand-hover);
+    }
   }
   .mr-btn--primario:active {
     background: var(--mr-brand-active);
@@ -159,8 +161,10 @@ html[data-theme="missrevolution"] {
     border-color: var(--mr-line);
     color: var(--mr-ink);
   }
-  .mr-btn--secondario:hover {
-    background: var(--mr-canvas);
+  @media (hover: hover) {
+    .mr-btn--secondario:hover {
+      background: var(--mr-canvas);
+    }
   }
   .mr-btn--testo {
     width: auto;
@@ -171,9 +175,11 @@ html[data-theme="missrevolution"] {
     font-size: 14px;
     line-height: 22px;
   }
-  .mr-btn--testo:hover {
-    background: var(--mr-canvas);
-    color: var(--mr-ink);
+  @media (hover: hover) {
+    .mr-btn--testo:hover {
+      background: var(--mr-canvas);
+      color: var(--mr-ink);
+    }
   }
   .mr-btn--link {
     width: auto;
@@ -453,10 +459,12 @@ html[data-theme="missrevolution"] {
     border-color: var(--mr-brand);
     color: var(--mr-ink) !important;
   }
-  .base-button:hover,
-  .btn-neutral:hover {
-    background: var(--mr-brand-hover);
-    border-color: var(--mr-brand-hover);
+  @media (hover: hover) {
+    .base-button:hover,
+    .btn-neutral:hover {
+      background: var(--mr-brand-hover);
+      border-color: var(--mr-brand-hover);
+    }
   }
   .base-button:active,
   .btn-neutral:active {
@@ -478,18 +486,22 @@ html[data-theme="missrevolution"] {
     border: 1px solid var(--mr-line);
     color: var(--mr-ink);
   }
-  .white-button:hover,
-  .btn-outline:hover {
-    background: var(--mr-canvas);
-    border-color: var(--mr-line);
-    color: var(--mr-ink);
+  @media (hover: hover) {
+    .white-button:hover,
+    .btn-outline:hover {
+      background: var(--mr-canvas);
+      border-color: var(--mr-line);
+      color: var(--mr-ink);
+    }
   }
   .btn-ghost {
     color: var(--mr-muted);
   }
-  .btn-ghost:hover {
-    background: var(--mr-canvas);
-    color: var(--mr-ink);
+  @media (hover: hover) {
+    .btn-ghost:hover {
+      background: var(--mr-canvas);
+      color: var(--mr-ink);
+    }
   }
   .link {
     color: var(--mr-ink);
@@ -795,6 +807,7 @@ html[data-theme="missrevolution"] {
     min-width: 44px;
   }
   #minimize_form_button {
+    z-index: 2;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -831,8 +844,10 @@ html[data-theme="missrevolution"] {
     color: var(--mr-danger) !important;
     border-color: var(--mr-danger-line);
   }
-  .modal-box form[action$="/decline"] .base-button:hover {
-    background: var(--mr-danger-soft);
+  @media (hover: hover) {
+    .modal-box form[action$="/decline"] .base-button:hover {
+      background: var(--mr-danger-soft);
+    }
   }
   .mr-stato__titolo {
     margin: 0;
@@ -895,9 +910,17 @@ html[data-theme="missrevolution"] {
     gap: 8px;
   }
   label.mr-preview-parties-toggle.btn-neutral {
+    min-height: 44px;
+    height: 44px;
     background: var(--mr-surface);
     border-color: var(--mr-line);
     color: var(--mr-ink) !important;
+  }
+  #form_completed:focus-visible {
+    outline: 0;
+  }
+  .mr-sorgente a {
+    white-space: nowrap;
   }
   .mr-preview-dot {
     background: var(--mr-success);
@@ -905,7 +928,20 @@ html[data-theme="missrevolution"] {
   #parties_view img {
     max-width: 100%;
   }
+  @media (max-width: 479px) {
+    .mr-preview-title h1 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      clip: rect(0, 0, 0, 0);
+      overflow: hidden;
+    }
+  }
   @media (max-width: 767px) {
+    .mr-preview-download-label {
+      display: inline;
+    }
     #signing_form_header + scroll-buttons .btn {
       min-height: 44px;
     }
@@ -931,20 +967,17 @@ html[data-theme="missrevolution"] {
   }
   @media (orientation: landscape) and (max-height: 549px) {
     #form_container {
-      max-height: 60dvh;
+      max-height: calc(100dvh - 62px);
       overflow-y: auto;
       padding-block: 8px;
     }
-    #form_container .mr-firma-aiuto {
-      font-size: 12px;
-      line-height: 16px;
+    #form_container .mr-firma-aiuto,
+    #form_container nav {
+      display: none;
     }
     #form_container .base-button {
       min-height: 44px;
       padding-block: 8px;
-    }
-    #form_container nav {
-      margin-top: 4px;
     }
   }
   @media (min-width: 1032px) {

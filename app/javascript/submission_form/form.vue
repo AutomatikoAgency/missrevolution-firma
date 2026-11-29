@@ -179,6 +179,7 @@
     v-if="currentField"
     v-show="isFormVisible"
     id="form_container"
+    ref="formContainer"
     class="shadow-md bg-base-100 absolute bottom-0 w-full border-base-200 border p-4 rounded form-container overflow-hidden"
     :class="{ 'md:bottom-4': isBreakpointMd }"
     :style="{ backgroundColor: backgroundColor }"
@@ -1345,11 +1346,6 @@ export default {
     }
   },
   watch: {
-    isFormVisible (visible) {
-      if (visible && document.documentElement.dataset.theme === 'missrevolution') {
-        this.$nextTick(() => requestAnimationFrame(() => this.scrollIntoField(this.currentField)))
-      }
-    },
     expand (value) {
       this.isFormVisible = value
     },
@@ -1377,13 +1373,17 @@ export default {
     }
   },
   beforeUnmount () {
+    this.signerPanelObserver?.disconnect()
     screen?.orientation?.removeEventListener('change', this.onOrientationChange)
   },
   mounted () {
     this.submittedValues = JSON.parse(JSON.stringify(this.values))
 
-    if (this.isFormVisible && document.documentElement.dataset.theme === 'missrevolution') {
-      this.$nextTick(() => requestAnimationFrame(() => this.scrollIntoField(this.currentField)))
+    if (document.documentElement.dataset.theme === 'missrevolution' && this.$refs.formContainer) {
+      this.signerPanelObserver = new ResizeObserver(() => {
+        if (this.isFormVisible && !this.isCompleted) this.scrollIntoField(this.currentField, true)
+      })
+      this.signerPanelObserver.observe(this.$refs.formContainer)
     }
 
     screen?.orientation?.addEventListener('change', this.onOrientationChange)
@@ -1743,9 +1743,9 @@ export default {
         })
       }
     },
-    scrollIntoField (field) {
+    scrollIntoField (field, layoutChanged = false) {
       if (this.enableScrollIntoField) {
-        return this.$refs.areas?.scrollIntoField(field)
+        return this.$refs.areas?.scrollIntoField(field, layoutChanged)
       }
     },
     scrollIntoArea (area) {

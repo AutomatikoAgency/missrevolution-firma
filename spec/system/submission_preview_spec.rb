@@ -46,7 +46,7 @@ RSpec.describe 'Submission Preview' do
           fill_in 'Email', with: submitter.email
           click_button 'Ricevi una copia via email'
 
-          expect(page).to have_content('Ti abbiamo già scritto')
+          expect(page).to have_content('Il link è già nella tua email')
           expect(page).to have_no_content('Email inviata')
         end
 

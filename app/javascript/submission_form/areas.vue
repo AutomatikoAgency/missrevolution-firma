@@ -135,9 +135,9 @@ export default {
     findPageElementForArea (area) {
       return (this.$root.$el?.parentNode?.getRootNode() || document).getElementById(`page-${area.attachment_uuid}-${area.page}`)
     },
-    scrollIntoField (field) {
+    scrollIntoField (field, layoutChanged = false) {
       if (field?.areas) {
-        this.scrollIntoArea(field.areas[0])
+        this.scrollIntoArea(field.areas[0], layoutChanged)
       }
     },
     maybeScrollOnClick (field, area) {
@@ -145,12 +145,12 @@ export default {
         this.scrollIntoArea(area)
       }
     },
-    scrollIntoArea (area) {
+    scrollIntoArea (area, layoutChanged = false) {
       const areaRef = this.areaRefs.find((a) => a.area === area)
 
       if (areaRef) {
         if (document.documentElement.dataset.theme === 'missrevolution' &&
-            this.scrollAbovePanel(areaRef.$el)) {
+            this.scrollAbovePanel(areaRef.$el, layoutChanged)) {
           return true
         }
         if (this.isMobileContainer) {
@@ -175,7 +175,7 @@ export default {
         return true
       }
     },
-    scrollAbovePanel (target) {
+    scrollAbovePanel (target, layoutChanged) {
       const panel = document.getElementById('form_container')
       if (!panel?.offsetHeight) return false
 
@@ -188,7 +188,7 @@ export default {
       if (offset) {
         const scrollbox = document.getElementById('scrollbox')
         const scrollEl = this.isMobileContainer && scrollbox ? scrollbox : (this.scrollEl || window)
-        scrollEl.scrollBy({ top: offset, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+        scrollEl.scrollBy({ top: offset, behavior: layoutChanged || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
       }
 
       return true

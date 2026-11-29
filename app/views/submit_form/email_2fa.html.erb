@@ -1,6 +1,7 @@
 <% email = TextUtils.mask_email(@submitter.email, 2) if @submitter.email.present? %>
 <% inserimento = params[:status] == 'sent' || params[:status] == 'error' %>
 <% errore = params[:status] == 'error' && flash[:alert].present? %>
+<% campo_errato = errore && flash[:alert] == t(:invalid_code) %>
 <%= render layout: 'missrevolution/scheda' do %>
   <% if @submitter.email.present? %>
     <% if inserimento %>
@@ -23,7 +24,7 @@
           <%= f.text_field :one_time_code, id: 'one_time_code', required: true, autofocus: true,
                                            inputmode: 'numeric', autocomplete: 'one-time-code', pattern: '[0-9 ]*',
                                            class: 'mr-input mr-input--codice', placeholder: '000000',
-                                           'aria-invalid': (errore ? 'true' : nil),
+                                           'aria-invalid': (campo_errato ? 'true' : nil),
                                            'aria-describedby': ['mr_codice_durata', ('mr_codice_msg' if flash[:alert])].compact.join(' ') %>
           <p id="mr_codice_durata" class="mr-nota"><%= t('missrevolution.codice.durata') %></p>
         </div>

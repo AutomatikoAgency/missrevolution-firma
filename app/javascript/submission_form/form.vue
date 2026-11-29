@@ -610,6 +610,7 @@
             type="submit"
             class="base-button w-full flex justify-center submit-form-button"
             :disabled="isButtonDisabled"
+            @touchend="submitSignerPanel"
           >
             <span class="flex">
               <IconInnerShadowTop
@@ -1854,6 +1855,14 @@ export default {
         this.isSubmitting = false
         this.isSubmittingComplete = false
       })
+    },
+    submitSignerPanel (event) {
+      if (document.documentElement.dataset.theme !== 'missrevolution' ||
+          this.currentField?.type !== 'signature') return
+
+      event.preventDefault()
+      const button = event.currentTarget
+      if (!button.disabled) button.form.requestSubmit(button)
     },
     minimizeSignerPanel (event) {
       if (document.documentElement.dataset.theme !== 'missrevolution') return

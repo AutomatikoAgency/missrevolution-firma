@@ -194,6 +194,7 @@
           type="button"
           class="btn btn-ghost font-medium btn-xs md:btn-sm"
           @click="[clear(), hideQr()]"
+          @touchend="clearSignatureOnTouch"
         >
           <IconReload
             :width="16"
@@ -731,6 +732,13 @@ export default {
           this.hideQr()
         }
       })
+    },
+    clearSignatureOnTouch (event) {
+      if (!this.branded) return
+
+      event.preventDefault()
+      this.clear()
+      this.hideQr()
     },
     clear () {
       this.signatureError = ''

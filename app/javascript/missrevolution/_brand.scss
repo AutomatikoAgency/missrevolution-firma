@@ -940,6 +940,9 @@ html[data-theme="missrevolution"] {
     }
   }
   @media (max-width: 767px) {
+    .mr-preview-footer {
+      padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+    }
     .mr-preview-download-label {
       display: inline;
     }

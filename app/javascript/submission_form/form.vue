@@ -36,7 +36,7 @@
     :readonly-values="readonlyFieldValues"
     :submitter="submitter"
     :scroll-el="scrollEl"
-    :current-step="currentStepFields"
+    :current-step="readBeforeSign && !isFormVisible ? [] : currentStepFields"
     :with-field-placeholder="withFieldPlaceholder"
     :with-signature-id="withSignatureId"
     :with-label="withFieldLabels && !isAnonymousChecboxes && showFieldNames"
@@ -44,7 +44,7 @@
     :attachments-index="attachmentsIndex"
     :fetch-options="fetchOptions"
     :filled-fields-index="filledFieldsIndex"
-    @focus-step="[saveStep(), currentField.type !== 'checkbox' ? isFormVisible = true : '', goToStep($event, false, true)]"
+    @focus-step="selectDocumentStep"
   />
   <FieldAreas
     v-if="!withAccessibilityAreas && !isAccessibilityMode"
@@ -57,9 +57,9 @@
     :with-signature-id="withSignatureId"
     :attachments-index="attachmentsIndex"
     :with-label="withFieldLabels && !isAnonymousChecboxes && showFieldNames"
-    :current-step="currentStepFields"
+    :current-step="readBeforeSign && !isFormVisible ? [] : currentStepFields"
     :scroll-padding="scrollPadding"
-    @focus-step="[saveStep(), currentField.type !== 'checkbox' ? isFormVisible = true : '', goToStep($event, false, true)]"
+    @focus-step="selectDocumentStep"
   />
   <FieldAreas
     v-if="!withAccessibilityAreas && !isAccessibilityMode"
@@ -148,8 +148,25 @@
     method="post"
     @submit.prevent="submitStep"
   />
+  <div
+    v-if="readBeforeSign && !isFormVisible && currentField"
+    class="mr-reading-bar"
+  >
+    <p id="mr-reading-hint">{{ t('mr_reading_hint') }}</p>
+    <button
+      id="expand_form_button"
+      ref="readingStart"
+      type="button"
+      class="btn btn-neutral mr-reading-start"
+      aria-describedby="mr-reading-hint"
+      aria-controls="form_container"
+      @click="openFirstIncompleteStep"
+    >
+      {{ t('mr_reading_start') }}
+    </button>
+  </div>
   <button
-    v-if="!isFormVisible && currentField"
+    v-else-if="!isFormVisible && currentField"
     id="expand_form_button"
     class="btn btn-neutral flex text-white absolute bottom-0 w-full mb-3 expand-form-button text-base"
     style="width: 96%; margin-left: 2%"
@@ -180,6 +197,7 @@
     v-show="isFormVisible"
     id="form_container"
     ref="formContainer"
+    :tabindex="readBeforeSign ? -1 : undefined"
     class="shadow-md bg-base-100 absolute bottom-0 w-full border-base-200 border p-4 rounded form-container overflow-hidden"
     :class="{ 'md:bottom-4': isBreakpointMd }"
     :style="{ backgroundColor: backgroundColor }"
@@ -1005,6 +1023,10 @@ export default {
       required: false,
       default: false
     },
+    readBeforeSign: {
+      type: Boolean,
+      default: false
+    },
     goToLast: {
       type: Boolean,
       required: false,
@@ -1085,7 +1107,7 @@ export default {
     return {
       isCompleted: false,
       isInvite: false,
-      isFormVisible: this.expand !== false,
+      isFormVisible: !this.readBeforeSign && this.expand !== false,
       showFillAllRequiredFields: false,
       currentStep: 0,
       isShowContinue: false,
@@ -1146,6 +1168,7 @@ export default {
       })
     },
     showCompleteButton () {
+      if (this.readBeforeSign && !this.isFormVisible) return false
       return this.completeButtonContainer && !this.isCompleted && !this.isInvite && this.isFormStarted &&
         !this.stepFields.find((fields) => fields.some((f) => f.required && isEmpty(this.submittedValues[f.uuid])))
     },
@@ -1681,6 +1704,17 @@ export default {
         return null
       }
     },
+    openFirstIncompleteStep () {
+      const firstIncomplete = this.stepFields.findIndex(fields =>
+        fields.some(field => (!this.onlyRequiredFields || field.required) && isEmpty(this.values[field.uuid])))
+      this.isFormVisible = true
+      this.goToStep(firstIncomplete < 0 ? this.currentStep : firstIncomplete, true)
+    },
+    selectDocumentStep (stepIndex) {
+      if (!this.readBeforeSign || this.isFormVisible) this.saveStep()
+      if (this.readBeforeSign || this.currentField.type !== 'checkbox') this.isFormVisible = true
+      this.goToStep(stepIndex, this.readBeforeSign, true)
+    },
     goToStep (stepIndex, scrollToArea = false, clickUpload = false) {
       this.isInvite = false
       this.currentStep = stepIndex
@@ -1697,11 +1731,13 @@ export default {
           }
 
           this.enableScrollIntoField = false
-          this.$refs.form.querySelector('input[type="date"], input[type="number"], input[type="text"], input[type="tel"], textarea, select')?.focus()
+          const field = this.$refs.form?.querySelector('input[type="date"], input[type="number"], input[type="text"], input[type="tel"], textarea, select')
+          if (field) field.focus()
+          else if (this.readBeforeSign && this.isFormVisible) this.$refs.formContainer?.focus({ preventScroll: true })
           this.enableScrollIntoField = true
 
           if (clickUpload && !this.values[this.currentField.uuid] && ['file', 'image'].includes(this.currentField.type)) {
-            this.$refs.form.querySelector('input[type="file"]')?.click()
+            this.$refs.form?.querySelector('input[type="file"]')?.click()
           }
         }
       })
@@ -1871,6 +1907,7 @@ export default {
     minimizeForm () {
       this.isFormVisible = false
       this.isShowContinue = true
+      if (this.readBeforeSign) this.$nextTick(() => this.$refs.readingStart?.focus({ preventScroll: true }))
     },
     async performComplete (resp) {
       this.isCompleted = true

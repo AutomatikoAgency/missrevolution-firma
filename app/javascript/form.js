@@ -90,6 +90,7 @@ safeRegisterElement('submission-form', class extends HTMLElement {
       prefillSignature: this.dataset.prefillSignature ? JSON.parse(this.dataset.prefillSignature) : null,
       prefillInitials: this.dataset.prefillInitials ? JSON.parse(this.dataset.prefillInitials) : null,
       currentUser: this.dataset.currentUser ? JSON.parse(this.dataset.currentUser) : null,
+      readBeforeSign: branded && Boolean(this.closest('[data-mr-read-first]')),
       goToLast: this.dataset.goToLast === 'true',
       isDemo: this.dataset.isDemo === 'true',
       attribution: this.dataset.attribution !== 'false',

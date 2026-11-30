@@ -85,6 +85,7 @@ RSpec.describe 'Signing Form' do
       # Submit's email step
       fill_in 'Email', with: 'john.dou@example.com'
       click_button 'Inizia'
+      click_button 'Compila e firma'
 
       # Text step
       fill_in 'First Name', with: 'John'
@@ -172,6 +173,7 @@ RSpec.describe 'Signing Form' do
       fill_in 'Nome', with: 'John Doe'
       fill_in 'Telefono', with: '+17732298825'
       click_button 'Inizia'
+      click_button 'Compila e firma'
 
       # Text step
       fill_in 'First Name', with: 'John'
@@ -272,6 +274,7 @@ RSpec.describe 'Signing Form' do
       fill_in 'one_time_code', with: code
 
       click_button 'Invia'
+      click_button 'Compila e firma'
 
       fill_in 'First Name', with: 'John'
       click_button 'Avanti'
@@ -348,6 +351,7 @@ RSpec.describe 'Signing Form' do
 
     before do
       visit submit_form_path(slug: submitter.slug)
+      click_button 'Compila e firma'
     end
 
     it 'complete the form' do
@@ -437,6 +441,7 @@ RSpec.describe 'Signing Form' do
 
     it 'completes the form if the field is filled' do
       visit submit_form_path(slug: submitter.slug)
+      click_button 'Compila e firma'
 
       input = find_field('First Name')
 
@@ -456,6 +461,7 @@ RSpec.describe 'Signing Form' do
 
     it 'keeps the field on one line and saves its text' do
       visit submit_form_path(slug: submitter.slug)
+      click_button 'Compila e firma'
 
       input = find_field('First Name')
 
@@ -484,6 +490,7 @@ RSpec.describe 'Signing Form' do
 
     it 'completes the form if the field is filled' do
       visit submit_form_path(slug: submitter.slug)
+      click_button 'Compila e firma'
 
       input = find_field('Birthday')
 
@@ -502,6 +509,7 @@ RSpec.describe 'Signing Form' do
 
     it 'requires the user to enter a date explicitly' do
       visit submit_form_path(slug: submitter.slug)
+      click_button 'Compila e firma'
 
       input = find_field('Birthday')
 
@@ -538,6 +546,7 @@ RSpec.describe 'Signing Form' do
 
     it 'completes the form if the checkbox is checked' do
       visit submit_form_path(slug: submitter.slug)
+      click_button 'Compila e firma'
 
       check 'Do you agree?'
       find('#submit_form_button').click
@@ -560,6 +569,7 @@ RSpec.describe 'Signing Form' do
 
     it 'completes the form if the checkbox is checked' do
       visit submit_form_path(slug: submitter.slug)
+      click_button 'Compila e firma'
 
       %w[Girl Boy].map { |v| find_field(v) }.each { |input| expect(input[:required]).to be_truthy }
 
@@ -585,7 +595,7 @@ RSpec.describe 'Signing Form' do
     it 'completes the form if the canvas is drawn' do
       visit submit_form_path(slug: submitter.slug)
 
-      find('#expand_form_button').click
+      click_button 'Compila e firma'
       draw_canvas
       click_button 'Firma e invia'
 
@@ -600,7 +610,7 @@ RSpec.describe 'Signing Form' do
     it 'shows an error message if the canvas is not drawn or too simple' do
       visit submit_form_path(slug: submitter.slug)
 
-      find('#expand_form_button').click
+      click_button 'Compila e firma'
       page.find('canvas').click([], { x: 150, y: 100 })
 
       click_button 'Firma e invia'
@@ -612,7 +622,7 @@ RSpec.describe 'Signing Form' do
     it 'completes the form if the canvas is typed' do
       visit submit_form_path(slug: submitter.slug)
 
-      find('#expand_form_button').click
+      click_button 'Compila e firma'
       click_button 'Scrivi'
       fill_in 'signature_text_input', with: 'John Doe'
       click_button 'Firma e invia'
@@ -640,7 +650,7 @@ RSpec.describe 'Signing Form' do
     it 'completes the form with signing reason selected' do
       visit submit_form_path(slug: submitter.slug)
 
-      find('#expand_form_button').click
+      click_button 'Compila e firma'
       draw_canvas
       select 'Approvato'
       click_button 'Firma e invia'
@@ -663,6 +673,7 @@ RSpec.describe 'Signing Form' do
 
     it 'completes the form if the field is filled' do
       visit submit_form_path(slug: submitter.slug)
+      click_button 'Compila e firma'
 
       input = find_field('House number')
 
@@ -690,6 +701,7 @@ RSpec.describe 'Signing Form' do
 
     it 'completes the form if the multiple choice is checked' do
       visit submit_form_path(slug: submitter.slug)
+      click_button 'Compila e firma'
 
       %w[Red Green].each { |color| check color }
       find('#submit_form_button').click
@@ -712,6 +724,7 @@ RSpec.describe 'Signing Form' do
 
     it 'completes the form if the multiple choice is checked' do
       visit submit_form_path(slug: submitter.slug)
+      click_button 'Compila e firma'
 
       select 'Female', from: 'Gender'
 
@@ -736,7 +749,7 @@ RSpec.describe 'Signing Form' do
     it 'completes the form if the canvas is typed' do
       visit submit_form_path(slug: submitter.slug)
 
-      find('#expand_form_button').click
+      click_button 'Compila e firma'
       fill_in 'initials_text_input', with: 'John Doe'
       find('#submit_form_button').click
 
@@ -751,7 +764,7 @@ RSpec.describe 'Signing Form' do
     it 'completes the form if the canvas is drawn' do
       visit submit_form_path(slug: submitter.slug)
 
-      find('#expand_form_button').click
+      click_button 'Compila e firma'
       click_button 'A mano'
       draw_canvas
       find('#submit_form_button').click
@@ -767,7 +780,7 @@ RSpec.describe 'Signing Form' do
     it 'offers drawn or typed initials without photo upload' do
       visit submit_form_path(slug: submitter.slug)
 
-      find('#expand_form_button').click
+      click_button 'Compila e firma'
       expect(page).to have_no_css('.upload-image-button')
       fill_in 'initials_text_input', with: 'John Doe'
 
@@ -792,7 +805,7 @@ RSpec.describe 'Signing Form' do
     it 'completes the form if the image is uploaded' do
       visit submit_form_path(slug: submitter.slug)
 
-      find('#expand_form_button').click
+      click_button 'Compila e firma'
       find('#dropzone').click
       find('input[type="file"]', visible: false).attach_file(Rails.root.join('spec/fixtures/sample-image.png'))
       find('#submit_form_button').click
@@ -816,7 +829,7 @@ RSpec.describe 'Signing Form' do
     it 'completes the form if the file is uploaded' do
       visit submit_form_path(slug: submitter.slug)
 
-      find('#expand_form_button').click
+      click_button 'Compila e firma'
       find('#dropzone').click
       find('input[type="file"]', visible: false).attach_file(Rails.root.join('spec/fixtures/sample-document.pdf'))
       find('#submit_form_button').click
@@ -839,6 +852,7 @@ RSpec.describe 'Signing Form' do
 
     it 'completes the form if the field is filled' do
       visit submit_form_path(slug: submitter.slug)
+      click_button 'Compila e firma'
 
       input = find_field('Cell code')
 
@@ -955,6 +969,7 @@ RSpec.describe 'Signing Form' do
 
     it 'completes the form and saves the conditional field when all required fields are filled' do
       visit submit_form_path(slug: submitter.slug)
+      click_button 'Compila e firma'
       fill_in 'Full Name (facoltativo)', with: 'John Doe'
       click_button 'Avanti'
 
@@ -980,6 +995,7 @@ RSpec.describe 'Signing Form' do
 
     it 'completes the form and saves the conditional field when minimum required fields are filled' do
       visit submit_form_path(slug: submitter.slug)
+      click_button 'Compila e firma'
       fill_in 'Full Name (facoltativo)', with: 'John Doe'
       click_button 'Avanti'
 
@@ -1005,6 +1021,7 @@ RSpec.describe 'Signing Form' do
 
     it 'completes the form without saving the conditional field when not enough fields are filled' do
       visit submit_form_path(slug: submitter.slug)
+      click_button 'Compila e firma'
 
       fill_in 'Full Name (facoltativo)', with: 'Jane Doe'
       click_button 'Avanti'
@@ -1028,6 +1045,7 @@ RSpec.describe 'Signing Form' do
 
     it 'completes the form without saving the conditional field when only partial fields are filled' do
       visit submit_form_path(slug: submitter.slug)
+      click_button 'Compila e firma'
 
       fill_in 'Full Name (facoltativo)', with: ''
       click_button 'Avanti'
@@ -1064,6 +1082,7 @@ RSpec.describe 'Signing Form' do
       submission.save!
 
       visit submit_form_path(slug: first_submitter.slug)
+      click_button 'Compila e firma'
 
       fill_in 'First Name', with: 'Jahn'
       find('#submit_form_button').click
@@ -1142,6 +1161,7 @@ RSpec.describe 'Signing Form' do
 
     before do
       visit submit_form_path(slug: submitter.slug)
+      click_button 'Compila e firma'
     end
 
     it 'sends completed email' do
@@ -1225,6 +1245,7 @@ RSpec.describe 'Signing Form' do
       fill_in 'one_time_code', with: one_time_code
 
       click_button 'Apri il documento'
+      click_button 'Compila e firma'
 
       fill_in 'First Name', with: 'Mary'
       find('#submit_form_button').click
@@ -1265,6 +1286,7 @@ RSpec.describe 'Signing Form' do
       fill_in 'one_time_code', with: one_time_code
 
       click_button 'Apri il documento'
+      click_button 'Compila e firma'
 
       fill_in 'First Name', with: 'Mary'
       find('#submit_form_button').click
@@ -1289,8 +1311,25 @@ RSpec.describe 'Signing Form' do
       submission.update(template_fields: template.fields)
     end
 
+    it 'opens the document for reading and lets the signer choose a field or the first incomplete step' do
+      visit submit_form_path(slug: submitter.slug)
+
+      expect(page).to have_text('Leggi il documento, poi compila i campi.')
+      expect(page).to have_button('Compila e firma')
+      expect(page).to have_no_css('#form_container')
+
+      all('.field-area.cursor-pointer', count: 2).last.click
+      expect(page).to have_field('Birthday')
+      find('#minimize_form_button').click
+      expect(page).to have_no_css('#form_container')
+
+      click_button 'Compila e firma'
+      expect(page).to have_field('First Name')
+    end
+
     it 'shows the header completion action only after required fields and hides partial download' do
       visit submit_form_path(slug: submitter.slug)
+      click_button 'Compila e firma'
 
       expect(page).to have_button('Rifiuta')
       expect(page).to have_no_css('#signing_form_header download-button')
@@ -1306,6 +1345,7 @@ RSpec.describe 'Signing Form' do
 
     it 'completes the form via header complete button skipping optional fields' do
       visit submit_form_path(slug: submitter.slug)
+      click_button 'Compila e firma'
 
       fill_in 'First Name', with: 'John Doe'
       click_button 'Avanti'

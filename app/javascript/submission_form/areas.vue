@@ -141,7 +141,8 @@ export default {
       }
     },
     maybeScrollOnClick (field, area) {
-      if (['text', 'number', 'cells'].includes(field.type) && this.isMobileContainer) {
+      const panel = this.$root.$el.parentNode.getRootNode().getElementById('form_container')
+      if (panel?.offsetHeight && ['text', 'number', 'cells'].includes(field.type) && this.isMobileContainer) {
         this.scrollIntoArea(area)
       }
     },

@@ -1327,6 +1327,23 @@ RSpec.describe 'Signing Form' do
       expect(page).to have_field('First Name')
     end
 
+    it 'offers to continue after saving a field and when reopening the document' do
+      visit submit_form_path(slug: submitter.slug)
+      click_button 'Compila e firma'
+      fill_in 'First Name', with: 'John Doe'
+      click_button 'Avanti'
+      expect(page).to have_field('Birthday')
+
+      find('#minimize_form_button').click
+      expect(page).to have_text('Mancano ancora dei campi.')
+      expect(page).to have_button('Continua')
+
+      visit submit_form_path(slug: submitter.slug)
+      expect(page).to have_no_css('#form_container')
+      click_button 'Continua'
+      expect(page).to have_field('Birthday')
+    end
+
     it 'shows the header completion action only after required fields and hides partial download' do
       visit submit_form_path(slug: submitter.slug)
       click_button 'Compila e firma'

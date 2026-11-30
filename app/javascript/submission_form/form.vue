@@ -152,7 +152,7 @@
     v-if="readBeforeSign && !isFormVisible && currentField"
     class="mr-reading-bar"
   >
-    <p id="mr-reading-hint">{{ t('mr_reading_hint') }}</p>
+    <p id="mr-reading-hint">{{ t(hasReadingProgress ? 'mr_reading_resume_hint' : 'mr_reading_hint') }}</p>
     <button
       id="expand_form_button"
       ref="readingStart"
@@ -162,7 +162,7 @@
       aria-controls="form_container"
       @click="openFirstIncompleteStep"
     >
-      {{ t('mr_reading_start') }}
+      {{ t(hasReadingProgress ? 'continue' : 'mr_reading_start') }}
     </button>
   </div>
   <button
@@ -1159,6 +1159,10 @@ export default {
 
         return acc
       }, {})
+    },
+    hasReadingProgress () {
+      return this.isFormStarted || this.stepFields.some(fields =>
+        fields.some(field => !isEmpty(this.submittedValues[field.uuid])))
     },
     emptyValueRequiredStep () {
       return this.stepFields.find((fields, index) => {

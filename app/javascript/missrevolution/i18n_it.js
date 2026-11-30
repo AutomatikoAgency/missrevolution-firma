@@ -1,6 +1,7 @@
 export default {
   // pulsanti del passo
   mr_reading_hint: 'Leggi il documento, poi compila i campi.',
+  mr_reading_resume_hint: 'Mancano ancora dei campi.',
   mr_reading_start: 'Compila e firma',
   start_now: 'Inizia',
   continue: 'Continua',

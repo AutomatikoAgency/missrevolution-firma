@@ -1905,9 +1905,10 @@ export default {
       this.minimizeForm()
     },
     minimizeForm () {
+      const returnFocus = this.readBeforeSign && this.isFormVisible
       this.isFormVisible = false
       this.isShowContinue = true
-      if (this.readBeforeSign) this.$nextTick(() => this.$refs.readingStart?.focus({ preventScroll: true }))
+      if (returnFocus) this.$nextTick(() => this.$refs.readingStart?.focus({ preventScroll: true }))
     },
     async performComplete (resp) {
       this.isCompleted = true

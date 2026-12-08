@@ -603,7 +603,19 @@ html[data-theme="missrevolution"] {
     outline: 2px solid var(--mr-ink) !important;
     outline-offset: 2px;
   }
+  /* Il nome del campo attivo sta fuori dal riquadro, a destra e centrato in
+     altezza: sopra o dentro coprirebbe il valore appena scritto o quello della
+     riga vicina. I campi dei documenti stanno nella parte sinistra della pagina,
+     a destra c'e' spazio; un nome lungo si accorcia con i puntini. */
   .field-area-active-label {
+    top: 50%;
+    bottom: auto;
+    left: calc(100% + 6px);
+    right: auto;
+    transform: translateY(-50%);
+    max-width: 32vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
     padding: 2px 8px;
     border-radius: var(--mr-r-tag);
     background: var(--mr-ink);
@@ -948,15 +960,6 @@ html[data-theme="missrevolution"] {
     }
     #signing_form_header + scroll-buttons .btn {
       min-height: 44px;
-    }
-    .field-area-active-label {
-      top: 0;
-      bottom: auto;
-      left: auto;
-      right: 0;
-      max-width: 32vw;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .mr-preview-header download-button .w-6,
     .mr-preview-header a.white-button .w-6 {
